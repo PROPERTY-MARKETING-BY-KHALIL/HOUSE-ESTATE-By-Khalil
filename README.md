@@ -25,8 +25,15 @@ npm start       # serve the production build
 - `app/` — routes: `/` (home), `/projects`, `/projects/[city]/[slug]`
   (statically generated per listing), `/about`, `/services`,
   `/rate-list`, `/contact`, `/sell`, `/privacy`, `/terms`, branded 404.
-- `components/` — Header, Footer, ListingCard, ProjectsExplorer (filters),
-  LeadForm, WhatsAppFloat, Counters.
+- `components/` — Header (mobile sticky + drawer, non-sticky on
+  desktop), Footer, ListingCard (favourites), ProjectsExplorer
+  (filters incl. favourites-only), LeadForm, WhatsAppFloat, Counters,
+  Reveal (scroll animations), HeroSearch, AreasMarquee, TrustStrip,
+  BentoGrid, AffordabilityCalculator, FaqAccordion, MobileBottomBar,
+  BackToTop.
+- Design follows the factory Master Design Brief: Fraunces + Inter
+  fonts, atmospheric patterned/gradient sections, bento grid, FAQ
+  accordion, mobile-first layouts with 44px+ tap targets.
 - `data/site.ts` / `data/listings.ts` — **generated data**. Do not edit by
   hand: update the intake JSON and re-run the factory generator.
 - Forms have no backend: a submission is saved to the visitor's

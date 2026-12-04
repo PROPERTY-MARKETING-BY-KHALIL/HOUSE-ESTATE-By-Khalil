@@ -15,6 +15,10 @@ const config: Config = {
         muted: "#5b6675",
         line: "#e4e8ee",
       },
+      fontFamily: {
+        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+      },
     },
   },
   plugins: [],

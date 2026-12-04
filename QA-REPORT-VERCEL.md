@@ -1,8 +1,8 @@
 # QA Report — Next.js / Vercel build (House & Estate)
 
-Generator: `build_vercel.py` · Date: 2026-12-04 · Result: **28/28 PASS**
+Generator: `build_vercel.py` · Date: 2026-12-04 · Result: **51/51 PASS**
 
-- [PASS] All required Next.js project files exist — 30 files
+- [PASS] All required Next.js project files exist — 40 files
 - [PASS] package.json parses and pins next/react/react-dom — next=14.2.35, react=18.3.1
 - [PASS] devDependencies include typescript, tailwindcss, postcss, autoprefixer, @types/react, @types/node
 - [PASS] vercel.json sets framework: nextjs
@@ -30,22 +30,30 @@ Generator: `build_vercel.py` · Date: 2026-12-04 · Result: **28/28 PASS**
 - [PASS] Agency WhatsApp number present in data/site.ts
 - [PASS] LeadForm saves to localStorage and opens a WhatsApp handoff
 - [PASS] Every local listing image exists under public/ — 2 local, 14 CDN
+- [PASS] Sticky mobile bottom action bar (Call / WhatsApp / Listings, mobile-only, safe-area)
+- [PASS] Header sticky on mobile only, non-sticky on desktop (design-brief conflict rule)
+- [PASS] Mobile hamburger drawer present in header
+- [PASS] Tap targets >= 44px in header + filters
+- [PASS] Reveal scroll-animation component (IntersectionObserver) present and used on home
+- [PASS] Areas marquee present with CSS animation
+- [PASS] Hero entrance animation + animated gradient in CSS
+- [PASS] prefers-reduced-motion respected in CSS
+- [PASS] Hero search bar navigates to /projects with filters pre-applied
+- [PASS] Favourites: localStorage hook + card heart toggle + header badge + favourites-only filter
+- [PASS] Affordability calculator on home, clearly labelled an estimate
+- [PASS] Back-to-top button present and included in layout
+- [PASS] Listing images lazy-loaded inside aspect-ratio boxes (no layout jump)
+- [PASS] Trust strip on home uses verified data only (purposes/areas/listings count)
+- [PASS] Brief fonts loaded (Fraunces display serif + Inter sans via next/font)
+- [PASS] No banned fonts anywhere (Montserrat/Barlow/Poppins/Roboto/Open Sans/Lato/Oswald)
+- [PASS] FAQ accordion on home, questions built from verified data
+- [PASS] Bento grid on home with exact tessellation (hero 2x2 + 4 small, omitted if <5 cards)
+- [PASS] Atmospheric sections (pattern/gradient classes — never plain solid only)
+- [PASS] No grid wider than 4 columns anywhere (brief max-columns rule)
+- [PASS] No bracketed number markers ([01], [02]...) as section/card markers
+- [PASS] Hero headline copy short enough for 2-3 lines (<= 110 chars) — 35 chars
+- [PASS] Logo is icon + wordmark (SVG mark in header, no letter-in-circle)
 
 ## npm build
 
-**RUN — PASS** (this VM, 4 Dec 2026; Node v24.22.1, npm 10.9.4)
-
-- `npm install` — added 104 packages, no errors.
-- `npm run build` (Next.js 14.2.35) — **Compiled successfully**, TypeScript type
-  check passed, **28/28 static pages generated**:
-  `/`, `/_not-found`, `/about`, `/services`, `/privacy`, `/terms`, `/contact`,
-  `/sell`, `/rate-list`, `/projects`, and all **16 listing detail pages**
-  (`/projects/karachi/<slug>`, SSG via `generateStaticParams`).
-- First Load JS: 87.3 kB shared; heaviest route `/projects` at 97.6 kB.
-- The project was regenerated from `build_vercel.py` after bumping the Next.js
-  pin from 14.2.30 (flagged by npm with a Dec 2025 security advisory) to
-  **14.2.35**, then re-QA'd (28/28) and re-built — PASS again.
-- Regression check: the SAMPLE demo profile (`demo-business.json`) was also
-  generated with `build_vercel.py`, QA'd 28/28 and built successfully
-  (20/20 pages), exercising the branches House & Estate does not use
-  (stats counters, rate table, email rendering, certifications).
+**PASS** — `npm install` (104 packages, clean) + `npm run build` (Next.js 14.2.35) run on the VM, 2026-12-04: compiled successfully, type-check passed, **28/28 static pages generated** (home, all 16 listing detail pages SSG, /projects dynamic for search-param filters). Includes the mobile/animation/engagement upgrade + Master Design Brief standards.

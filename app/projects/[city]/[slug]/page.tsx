@@ -49,11 +49,13 @@ export default function ProjectDetailPage({
       <p className="text-sm text-muted">
         <Link href="/projects" className="font-semibold text-primary">Projects</Link> / {l.city} / {l.title}
       </p>
-      <h1 className="mt-2 text-3xl font-extrabold">{l.title}</h1>
+      <h1 className="mt-2 font-display text-3xl font-semibold leading-[1.2] sm:text-4xl">{l.title}</h1>
       <p className="mt-2 text-lg font-bold text-primary">{l.priceLabel}</p>
       {l.imageSrc ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={l.imageSrc} alt={l.title} className="mt-6 max-h-[480px] w-full rounded-xl object-cover" />
+        <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-xl bg-paper sm:aspect-[21/9]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={l.imageSrc} alt={l.title} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+        </div>
       ) : null}
       {l.imageNote === "representative" ? (
         <p className="mt-2 text-sm italic text-muted">{REPRESENTATIVE_LABEL}</p>

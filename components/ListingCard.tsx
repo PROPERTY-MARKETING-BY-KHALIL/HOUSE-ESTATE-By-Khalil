@@ -1,15 +1,45 @@
+"use client";
+
 import Link from "next/link";
 import type { Listing } from "@/data/listings";
 import { REPRESENTATIVE_LABEL } from "@/data/listings";
+import { useFavourites } from "@/components/useFavourites";
 
 export default function ListingCard({ listing }: { listing: Listing }) {
   const href = `/projects/${listing.citySlug}/${listing.slug}`;
+  const { favourites, toggle } = useFavourites();
+  const isFav = favourites.includes(listing.slug);
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-line">
-      {listing.imageSrc ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={listing.imageSrc} alt={listing.title} className="h-[170px] w-full object-cover" loading="lazy" />
-      ) : null}
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <div className="relative aspect-[4/3] overflow-hidden bg-paper">
+        {listing.imageSrc ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={listing.imageSrc}
+            alt={listing.title}
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+        ) : null}
+        <button
+          type="button"
+          onClick={() => toggle(listing.slug)}
+          aria-label={isFav ? "Remove from favourites" : "Save to favourites"}
+          aria-pressed={isFav}
+          className={`absolute right-2.5 top-2.5 flex h-11 w-11 items-center justify-center rounded-full shadow-md transition active:scale-90 ${
+            isFav ? "bg-accent text-[#12202e]" : "bg-white/95 text-primary hover:bg-white"
+          }`}
+        >
+          <svg viewBox="0 0 24 24" width="21" height="21" fill={isFav ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </button>
+        {listing.purpose ? (
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-primary/90 px-2.5 py-1 text-[11px] font-bold text-white">
+            {listing.purpose}
+          </span>
+        ) : null}
+      </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[13px] font-bold uppercase tracking-wide text-primary">{listing.priceLabel}</span>
@@ -38,7 +68,7 @@ export default function ListingCard({ listing }: { listing: Listing }) {
         ) : null}
         <Link
           href={href}
-          className="mt-4 inline-block self-start rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white hover:opacity-90"
+          className="mt-4 inline-flex min-h-[44px] items-center self-start rounded-lg bg-primary px-4 text-sm font-bold text-white transition hover:opacity-90"
         >
           View Details
         </Link>

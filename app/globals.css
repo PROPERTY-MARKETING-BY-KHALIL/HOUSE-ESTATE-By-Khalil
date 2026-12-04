@@ -2,6 +2,106 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  @apply bg-paper text-ink antialiased;
+  @apply bg-paper font-sans text-ink antialiased;
+  -webkit-tap-highlight-color: transparent;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* ---- Atmospheric section patterns (Master Design Brief: never flat) ---- */
+.pattern-dots-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+.pattern-dots-dark {
+  background-image: radial-gradient(rgba(20, 32, 46, 0.07) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+.pattern-rings {
+  background-image: radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.16) 0, transparent 42%),
+    radial-gradient(circle at 8% 92%, rgba(255, 255, 255, 0.1) 0, transparent 38%);
+}
+
+/* ---- Scroll-reveal (driven by components/Reveal.tsx) ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  will-change: opacity, transform;
+}
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Hero entrance (staggered via inline animation-delay) ---- */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-in {
+  opacity: 0;
+  animation: hero-in 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+/* ---- Areas marquee ---- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ---- Animated hero gradient (brand colours, set inline) ---- */
+@keyframes gradient-pan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hero-gradient {
+  background-size: 220% 220%;
+  animation: gradient-pan 16s ease infinite;
+}
+
+/* ---- Soft pulse for the WhatsApp float ---- */
+@keyframes float-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }
+  70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.float-pulse {
+  animation: float-pulse 2.6s ease-out infinite;
+}
+
+/* ---- Respect reduced-motion preferences ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .hero-in {
+    opacity: 1;
+  }
+  .animate-marquee {
+    animation: none;
+  }
 }

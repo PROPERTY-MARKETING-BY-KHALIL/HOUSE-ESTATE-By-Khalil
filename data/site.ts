@@ -78,12 +78,12 @@ export const site = {
     "tiktok": ""
   },
   "brand": {
-    "primary": "#F28522",
-    "accent": "#C85A17",
-    "background": "#F3F2F0",
-    "gradient": "#C85A17",
-    "text": "#292019",
-    "onAccent": "#ffffff"
+    "primary": "#0B3D66",
+    "accent": "#F5A623",
+    "background": "#F7F9FC",
+    "gradient": "#F5A623",
+    "text": "#1C2430",
+    "onAccent": "#12202e"
   },
   "aiAssistantEnabled": false
 } as const;

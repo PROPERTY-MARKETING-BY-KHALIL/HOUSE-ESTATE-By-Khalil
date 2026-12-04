@@ -24,7 +24,7 @@ export default function ServicesPage() {
         </p>
         <Link
           href="/contact"
-          className="mt-5 inline-block rounded-lg bg-accent px-5 py-2.5 font-bold text-[#ffffff]"
+          className="mt-5 inline-block rounded-lg bg-accent px-5 py-2.5 font-bold text-[#12202e]"
         >
           Contact Us
         </Link>

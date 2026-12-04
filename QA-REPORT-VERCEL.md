@@ -56,4 +56,8 @@ Generator: `build_vercel.py` · Date: 2026-12-04 · Result: **51/51 PASS**
 
 ## npm build
 
-_Ran on the VM (Node, Next.js 14.2.35): `npm install` clean (104 packages), `npm run build` **PASS** — compiled successfully, type-check passed, 28/28 pages generated (16 listing detail pages SSG; /projects dynamic for search-param filters). Palette rebuild 4 Dec 2026 (owner's default palette, WORKFLOW.md §6)._
+**PASS** — `npm install` clean, Next.js compiled + type-checked, **28/28 pages generated** (16 listing detail pages SSG; /projects dynamic). Re-run 4 Dec 2026 after the VERSION 4 palette revert (see below).
+
+## Palette revert to Version 4 (4 Dec 2026)
+
+The orange logo palette build ("version 5", GitHub commit `712bfe0`) was **rejected by the owner** the same day it was applied. This project was regenerated with the **VERSION 4 palette** (GitHub commit `5568d09`): primary `#0B3D66`, accent `#F5A623`, background `#F7F9FC`, text/ink `#1C2430` — verified in `data/site.ts` and `tailwind.config.ts`; **zero occurrences** of the rejected orange palette hexes anywhere in the generated output (the rejected hex values are recorded in WORKFLOW.md §6 only). All other v4 features unchanged (mobile-first, animations, Master Design Brief design, same 16 listings/content). QA 51/51 PASS + build PASS on this regenerated output.

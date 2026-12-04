@@ -1,6 +1,6 @@
 # QA Report — Next.js / Vercel build (House & Estate)
 
-Generator: `build_vercel.py` · Date: 2026-12-04 · Result: **51/51 PASS**
+Generator: `build_vercel.py` · Date: 2026-12-04 · Result: **61/61 PASS**
 
 - [PASS] All required Next.js project files exist — 40 files
 - [PASS] package.json parses and pins next/react/react-dom — next=14.2.35, react=18.3.1
@@ -53,11 +53,17 @@ Generator: `build_vercel.py` · Date: 2026-12-04 · Result: **51/51 PASS**
 - [PASS] No bracketed number markers ([01], [02]...) as section/card markers
 - [PASS] Hero headline copy short enough for 2-3 lines (<= 110 chars) — 35 chars
 - [PASS] Logo is icon + wordmark (SVG mark in header, no letter-in-circle)
+- [PASS] Filter bar is a slim sticky bar (sticky, offset under the mobile header)
+- [PASS] One-click chips: purpose segmented control + type chips (aria-pressed)
+- [PASS] One Filters button opens a single panel (desktop popover / mobile bottom sheet)
+- [PASS] Panel confirm button shows the live result count (Show N properties)
+- [PASS] Active-filter pills with per-pill remove + Clear all
+- [PASS] Live result count above the grid (aria-live polite)
+- [PASS] Empty state offers one-tap recovery (Clear all filters)
+- [PASS] Old bulky dropdown filter grid removed (no f-purpose/f-budget selects, <=2 selects remain)
+- [PASS] Size filter data-driven: sizeSqft parsed into listings data
+- [PASS] Bedroom filter derived from listing data (bedOptions with 5+ collapse)
 
 ## npm build
 
-**PASS** — `npm install` clean, Next.js compiled + type-checked, **28/28 pages generated** (16 listing detail pages SSG; /projects dynamic). Re-run 4 Dec 2026 after the VERSION 4 palette revert (see below).
-
-## Palette revert to Version 4 (4 Dec 2026)
-
-The orange logo palette build ("version 5", GitHub commit `712bfe0`) was **rejected by the owner** the same day it was applied. This project was regenerated with the **VERSION 4 palette** (GitHub commit `5568d09`): primary `#0B3D66`, accent `#F5A623`, background `#F7F9FC`, text/ink `#1C2430` — verified in `data/site.ts` and `tailwind.config.ts`; **zero occurrences** of the rejected orange palette hexes anywhere in the generated output (the rejected hex values are recorded in WORKFLOW.md §6 only). All other v4 features unchanged (mobile-first, animations, Master Design Brief design, same 16 listings/content). QA 51/51 PASS + build PASS on this regenerated output.
+**PASS** — `npm install && npm run build` (Next.js 14.2.35): compiled successfully, type-check valid, 28/28 static pages generated (16 listing detail pages + 12 routes).

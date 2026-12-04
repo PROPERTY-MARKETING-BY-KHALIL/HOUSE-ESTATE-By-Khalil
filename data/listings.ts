@@ -13,6 +13,7 @@ export interface Listing {
   priceLabel: string;
   budget: string;
   size: string;
+  sizeSqft: number;
   bedrooms: string | number;
   bathrooms: string | number;
   features: string[];
@@ -37,6 +38,7 @@ export const listings: Listing[] = [
     "priceLabel": "Price on request",
     "budget": "on-request",
     "size": "160 Sq. Ft.",
+    "sizeSqft": 160,
     "bedrooms": "",
     "bathrooms": "",
     "features": [
@@ -62,6 +64,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 22 Crore",
     "budget": "above-5",
     "size": "400 Sq. Yd.",
+    "sizeSqft": 3600,
     "bedrooms": 10,
     "bathrooms": "",
     "features": [
@@ -88,6 +91,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 17 Crore",
     "budget": "above-5",
     "size": "500 Sq. Yd.",
+    "sizeSqft": 4500,
     "bedrooms": 4,
     "bathrooms": "",
     "features": [
@@ -114,6 +118,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 5.5 Crore",
     "budget": "above-5",
     "size": "244 Sq. Yd.",
+    "sizeSqft": 2196,
     "bedrooms": 4,
     "bathrooms": "",
     "features": [
@@ -140,6 +145,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 4.8 Crore",
     "budget": "under-5",
     "size": "311 Sq. Yd.",
+    "sizeSqft": 2799,
     "bedrooms": 4,
     "bathrooms": "",
     "features": [
@@ -166,6 +172,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 2.5 Crore",
     "budget": "under-5",
     "size": "122 Sq. Yd. (1,100 Sq. Ft.)",
+    "sizeSqft": 1100,
     "bedrooms": 2,
     "bathrooms": "",
     "features": [
@@ -192,6 +199,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 4.75 Crore",
     "budget": "under-5",
     "size": "206 Sq. Yd.",
+    "sizeSqft": 1854,
     "bedrooms": 4,
     "bathrooms": "",
     "features": [
@@ -218,6 +226,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 1.9 Lakh / month",
     "budget": "under-1",
     "size": "200 Sq. Yd.",
+    "sizeSqft": 1800,
     "bedrooms": 3,
     "bathrooms": "",
     "features": [
@@ -244,6 +253,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 5 Lakh / month",
     "budget": "under-1",
     "size": "300 Sq. Yd.",
+    "sizeSqft": 2700,
     "bedrooms": 4,
     "bathrooms": "",
     "features": [
@@ -270,6 +280,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 1.4 Lakh / month",
     "budget": "under-1",
     "size": "167 Sq. Yd.",
+    "sizeSqft": 1503,
     "bedrooms": 3,
     "bathrooms": "",
     "features": [
@@ -295,6 +306,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 2.25 Lakh / month",
     "budget": "under-1",
     "size": "400 Sq. Yd.",
+    "sizeSqft": 3600,
     "bedrooms": 4,
     "bathrooms": "",
     "features": [
@@ -320,6 +332,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 1.6 Lakh / month",
     "budget": "under-1",
     "size": "178 Sq. Yd.",
+    "sizeSqft": 1602,
     "bedrooms": 3,
     "bathrooms": "",
     "features": [
@@ -345,6 +358,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 1.8 Lakh / month",
     "budget": "under-1",
     "size": "306 Sq. Yd.",
+    "sizeSqft": 2754,
     "bedrooms": 4,
     "bathrooms": "",
     "features": [
@@ -370,6 +384,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 1.5 Lakh / month",
     "budget": "under-1",
     "size": "300 Sq. Yd.",
+    "sizeSqft": 2700,
     "bedrooms": 3,
     "bathrooms": "",
     "features": [
@@ -395,6 +410,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 4.5 Lakh / month",
     "budget": "under-1",
     "size": "2,000 Sq. Ft.",
+    "sizeSqft": 2000,
     "bedrooms": "",
     "bathrooms": "",
     "features": [
@@ -421,6 +437,7 @@ export const listings: Listing[] = [
     "priceLabel": "PKR 34 Crore",
     "budget": "above-5",
     "size": "400 Sq. Yd.",
+    "sizeSqft": 3600,
     "bedrooms": "",
     "bathrooms": "",
     "features": [

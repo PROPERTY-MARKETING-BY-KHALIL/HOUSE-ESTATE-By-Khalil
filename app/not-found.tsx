@@ -11,7 +11,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-7 inline-block rounded-lg bg-accent px-6 py-3 font-bold text-[#12202e]"
+        className="mt-7 inline-block rounded-lg bg-accent px-6 py-3 font-bold text-[#ffffff]"
       >
         Back to {site.name} Home
       </Link>

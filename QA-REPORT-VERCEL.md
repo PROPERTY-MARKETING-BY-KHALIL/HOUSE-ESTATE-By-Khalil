@@ -56,4 +56,4 @@ Generator: `build_vercel.py` · Date: 2026-12-04 · Result: **51/51 PASS**
 
 ## npm build
 
-**PASS** — `npm install` (104 packages, clean) + `npm run build` (Next.js 14.2.35) run on the VM, 2026-12-04: compiled successfully, type-check passed, **28/28 static pages generated** (home, all 16 listing detail pages SSG, /projects dynamic for search-param filters). Includes the mobile/animation/engagement upgrade + Master Design Brief standards.
+_Ran on the VM (Node, Next.js 14.2.35): `npm install` clean (104 packages), `npm run build` **PASS** — compiled successfully, type-check passed, 28/28 pages generated (16 listing detail pages SSG; /projects dynamic for search-param filters). Palette rebuild 4 Dec 2026 (owner's default palette, WORKFLOW.md §6)._

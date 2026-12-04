@@ -55,7 +55,7 @@ export default function Header() {
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[44px] items-center rounded-lg bg-accent px-4 text-[15px] font-bold text-[#12202e]"
+            className="flex min-h-[44px] items-center rounded-lg bg-accent px-4 text-[15px] font-bold text-[#ffffff]"
           >
             Book a Visit
           </a>
@@ -68,7 +68,7 @@ export default function Header() {
           >
             <HeartIcon />
             {favourites.length > 0 ? (
-              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-accent px-1 text-[11px] font-extrabold text-[#12202e]">
+              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-accent px-1 text-[11px] font-extrabold text-[#ffffff]">
                 {favourites.length}
               </span>
             ) : null}
@@ -139,7 +139,7 @@ export default function Header() {
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[48px] items-center justify-center rounded-lg bg-accent px-4 font-bold text-[#12202e]"
+            className="flex min-h-[48px] items-center justify-center rounded-lg bg-accent px-4 font-bold text-[#ffffff]"
           >
             Book a Visit
           </a>

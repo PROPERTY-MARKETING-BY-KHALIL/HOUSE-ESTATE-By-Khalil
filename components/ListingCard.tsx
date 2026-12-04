@@ -27,7 +27,7 @@ export default function ListingCard({ listing }: { listing: Listing }) {
           aria-label={isFav ? "Remove from favourites" : "Save to favourites"}
           aria-pressed={isFav}
           className={`absolute right-2.5 top-2.5 flex h-11 w-11 items-center justify-center rounded-full shadow-md transition active:scale-90 ${
-            isFav ? "bg-accent text-[#12202e]" : "bg-white/95 text-primary hover:bg-white"
+            isFav ? "bg-accent text-[#ffffff]" : "bg-white/95 text-primary hover:bg-white"
           }`}
         >
           <svg viewBox="0 0 24 24" width="21" height="21" fill={isFav ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" aria-hidden="true">

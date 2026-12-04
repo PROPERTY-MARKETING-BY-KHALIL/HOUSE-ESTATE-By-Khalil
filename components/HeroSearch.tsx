@@ -44,7 +44,7 @@ export default function HeroSearch({ areas }: { areas: string[] }) {
       </label>
       <button
         type="submit"
-        className="min-h-[48px] rounded-lg bg-accent px-6 text-[15px] font-extrabold text-[#12202e] transition hover:opacity-90"
+        className="min-h-[48px] rounded-lg bg-accent px-6 text-[15px] font-extrabold text-[#ffffff] transition hover:opacity-90"
       >
         Search
       </button>

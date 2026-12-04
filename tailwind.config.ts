@@ -8,10 +8,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#0b3d66",
-        accent: "#f5a623",
-        paper: "#f7f9fc",
-        ink: "#1c2430",
+        primary: "#F28522",
+        accent: "#C85A17",
+        paper: "#F3F2F0",
+        ink: "#292019",
         muted: "#5b6675",
         line: "#e4e8ee",
       },

@@ -27,7 +27,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden text-white">
         <div
           className="hero-gradient absolute inset-0"
-          style={{ backgroundImage: `linear-gradient(130deg, ${site.brand.primary} 0%, ${site.brand.primary} 52%, ${site.brand.accent} 165%)` }}
+          style={{ backgroundImage: `linear-gradient(130deg, ${site.brand.primary} 0%, ${site.brand.primary} 52%, ${site.brand.gradient} 165%)` }}
           aria-hidden="true"
         />
         <div className="pattern-dots-light absolute inset-0" aria-hidden="true" />
@@ -45,7 +45,7 @@ export default function HomePage() {
           <div className="hero-in mt-7 flex flex-wrap gap-3" style={{ animationDelay: "360ms" }}>
             <Link
               href="/projects"
-              className="inline-flex min-h-[48px] items-center whitespace-nowrap rounded-lg bg-accent px-6 font-bold text-[#12202e] transition duration-300 hover:scale-[1.03] hover:shadow-[0_10px_32px_rgba(0,0,0,0.35)]"
+              className="inline-flex min-h-[48px] items-center whitespace-nowrap rounded-lg bg-accent px-6 font-bold text-[#ffffff] transition duration-300 hover:scale-[1.03] hover:shadow-[0_10px_32px_rgba(0,0,0,0.35)]"
             >
               View Projects
             </Link>
@@ -178,7 +178,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden text-white">
         <div
           className="hero-gradient absolute inset-0"
-          style={{ backgroundImage: `linear-gradient(130deg, ${site.brand.primary} 0%, ${site.brand.primary} 55%, ${site.brand.accent} 170%)` }}
+          style={{ backgroundImage: `linear-gradient(130deg, ${site.brand.primary} 0%, ${site.brand.primary} 55%, ${site.brand.gradient} 170%)` }}
           aria-hidden="true"
         />
         <div className="pattern-dots-light absolute inset-0" aria-hidden="true" />
@@ -189,7 +189,7 @@ export default function HomePage() {
               <p className="mx-auto mt-3 max-w-xl text-white/90">Talk to our team today — we will guide you from enquiry to keys.</p>
               <Link
                 href="/contact"
-                className="mt-7 inline-flex min-h-[48px] items-center whitespace-nowrap rounded-lg bg-accent px-7 font-bold text-[#12202e] transition duration-300 hover:scale-[1.03] hover:shadow-[0_10px_32px_rgba(0,0,0,0.35)]"
+                className="mt-7 inline-flex min-h-[48px] items-center whitespace-nowrap rounded-lg bg-accent px-7 font-bold text-[#ffffff] transition duration-300 hover:scale-[1.03] hover:shadow-[0_10px_32px_rgba(0,0,0,0.35)]"
               >
                 Get Started
               </Link>

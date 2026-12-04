@@ -82,7 +82,7 @@ export default function LeadForm({
           By sending this form you agree to our <Link href="/privacy" className="text-primary underline">Privacy Policy</Link>.
         </span>
       </label>
-      <button type="submit" className="mt-5 rounded-lg bg-accent px-5 py-2.5 font-bold text-[#12202e]">
+      <button type="submit" className="mt-5 rounded-lg bg-accent px-5 py-2.5 font-bold text-[#ffffff]">
         Send
       </button>
       {sent ? (

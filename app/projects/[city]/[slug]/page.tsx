@@ -86,7 +86,7 @@ export default function ProjectDetailPage({
           href={`https://wa.me/${site.whatsapp}?text=${enquiry}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-lg bg-accent px-5 py-3 font-bold text-[#12202e]"
+          className="rounded-lg bg-accent px-5 py-3 font-bold text-[#ffffff]"
         >
           Enquire on WhatsApp
         </a>

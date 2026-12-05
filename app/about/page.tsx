@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
+import { websiteHeroGraphic } from "@/data/branding";
 
 export const metadata: Metadata = { title: "About Us" };
 
@@ -8,10 +9,10 @@ export default function AboutPage() {
     <section className="mx-auto max-w-6xl px-5 py-12">
       <p className="font-bold uppercase tracking-wide text-primary">About Us</p>
       <h1 className="mt-1 text-3xl font-extrabold">About {site.name}</h1>
-      {site.branding.heroGraphic ? (
+      {websiteHeroGraphic ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={site.branding.heroGraphic}
+          src={websiteHeroGraphic}
           alt={`About ${site.name}`}
           className="mt-6 w-full rounded-2xl object-cover shadow-sm ring-1 ring-line"
           loading="lazy"

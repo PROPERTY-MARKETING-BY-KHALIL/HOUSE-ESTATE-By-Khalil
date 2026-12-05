@@ -8,6 +8,7 @@ import MobileBottomBar from "@/components/MobileBottomBar";
 import BackToTop from "@/components/BackToTop";
 import ChatAssistant from "@/components/ChatAssistant";
 import { site } from "@/data/site";
+import { logoSocialDp } from "@/data/branding";
 
 // Master Design Brief typography: editorial serif display (Fraunces, the
 // freely available Recoleta-tier equivalent) + clean sans (Inter, the
@@ -27,6 +28,10 @@ const sansFont = Inter({
 export const metadata: Metadata = {
   title: { default: `${site.name} | ${site.tagline}`, template: `%s | ${site.name}` },
   description: site.heroText,
+  // Tab icon = the agency's real social-DP logo as a data URI (data/branding.ts),
+  // so the favicon works on ANY deploy — app/icon.png is also generated, but a
+  // text-only git push cannot carry that binary. Omitted when no logo was given.
+  ...(logoSocialDp ? { icons: { icon: logoSocialDp, apple: logoSocialDp } } : {}),
 };
 
 export const viewport: Viewport = {

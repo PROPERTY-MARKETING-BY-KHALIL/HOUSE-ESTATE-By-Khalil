@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { listings, REPRESENTATIVE_LABEL } from "@/data/listings";
+import { listingImages } from "@/data/listing-images";
 import { site } from "@/data/site";
 
 export function generateStaticParams() {
@@ -30,6 +31,9 @@ export default function ProjectDetailPage({
   const l = find(params.city, params.slug);
   if (!l) notFound();
 
+  // Local photos ride as data URIs (data/listing-images.ts); see ListingCard.
+  const imgSrc = listingImages[l.slug] || l.imageSrc;
+
   const specs: { label: string; value: string | number }[] = [];
   if (l.status) specs.push({ label: "Status", value: l.status });
   if (l.purpose) specs.push({ label: "Purpose", value: l.purpose });
@@ -51,10 +55,10 @@ export default function ProjectDetailPage({
       </p>
       <h1 className="mt-2 font-display text-3xl font-semibold leading-[1.2] sm:text-4xl">{l.title}</h1>
       <p className="mt-2 text-lg font-bold text-primary">{l.priceLabel}</p>
-      {l.imageSrc ? (
+      {imgSrc ? (
         <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-xl bg-paper sm:aspect-[21/9]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={l.imageSrc} alt={l.title} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <img src={imgSrc} alt={l.title} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         </div>
       ) : null}
       {l.imageNote === "representative" ? (

@@ -3,19 +3,23 @@
 import Link from "next/link";
 import type { Listing } from "@/data/listings";
 import { REPRESENTATIVE_LABEL } from "@/data/listings";
+import { listingImages } from "@/data/listing-images";
 import { useFavourites } from "@/components/useFavourites";
 
 export default function ListingCard({ listing }: { listing: Listing }) {
   const href = `/projects/${listing.citySlug}/${listing.slug}`;
+  // Local photos ride as data URIs (data/listing-images.ts) so they survive
+  // deploys where public/ binaries never arrive; CDN photos use imageSrc.
+  const imgSrc = listingImages[listing.slug] || listing.imageSrc;
   const { favourites, toggle } = useFavourites();
   const isFav = favourites.includes(listing.slug);
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-line transition duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div className="relative aspect-[4/3] overflow-hidden bg-paper">
-        {listing.imageSrc ? (
+        {imgSrc ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={listing.imageSrc}
+            src={imgSrc}
             alt={listing.title}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
             loading="lazy"

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { site } from "@/data/site";
+import { logoHorizontal, logoIcon } from "@/data/branding";
 import { useFavourites } from "@/components/useFavourites";
 
 const NAV = [
@@ -33,13 +34,14 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-primary text-white shadow-md md:static">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5 sm:px-5">
         <Link href="/" className="flex min-h-[44px] items-center gap-2.5 text-[20px] font-extrabold tracking-wide text-white sm:text-[22px]">
-          {site.branding.logoHorizontal ? (
-            // The approved horizontal lockup ships on a near-white plate
-            // (its baked #F7F9FC background), which reads as a clean logo
-            // plate on the dark bar; rounded corners soften the plate.
+          {logoHorizontal ? (
+            // The approved horizontal lockup (data URI from data/branding.ts,
+            // so it survives any deploy) ships on a near-white plate (its
+            // baked #F7F9FC background), which reads as a clean logo plate on
+            // the dark bar; rounded corners soften the plate.
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={site.branding.logoHorizontal}
+              src={logoHorizontal}
               alt={site.name}
               className="h-[38px] w-auto rounded-md"
             />
@@ -115,11 +117,11 @@ export default function Header() {
         }`}
         aria-hidden={!open}
       >
-        <div className="flex items-center justify-between px-5 py-4">
+        <div className="flex items-center justify-between px-4 py-3">
           <span className="flex items-center gap-2 text-lg font-extrabold">
-            {site.branding.logoIcon ? (
+            {logoIcon ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={site.branding.logoIcon} alt="" aria-hidden="true" className="h-9 w-9 rounded-full object-cover" />
+              <img src={logoIcon} alt="" aria-hidden="true" className="h-8 w-8 rounded-full object-cover" />
             ) : null}
             {site.logoText}
           </span>
@@ -134,13 +136,16 @@ export default function Header() {
             </svg>
           </button>
         </div>
-        <nav className="flex flex-col px-3">
+        {/* Drawer rows + CTAs use the compact chatbot size system (WORKFLOW
+            §6): rows ~34px / 12px text / 5px 9px padding / 6px radius /
+            6px gaps; CTA buttons 32px / 12px. Desktop header is untouched. */}
+        <nav className="flex flex-col gap-1.5 px-3">
           {NAV.map((item) => (
             <Link
               key={item.label}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="flex min-h-[48px] items-center rounded-lg px-3 text-base font-semibold hover:bg-white/10"
+              className="flex min-h-[34px] items-center rounded-md px-[9px] py-[5px] text-xs font-semibold hover:bg-white/10"
             >
               {item.label}
             </Link>
@@ -148,23 +153,23 @@ export default function Header() {
           <Link
             href="/projects?fav=1"
             onClick={() => setOpen(false)}
-            className="flex min-h-[48px] items-center gap-2 rounded-lg px-3 text-base font-semibold hover:bg-white/10"
+            className="flex min-h-[34px] items-center gap-1.5 rounded-md px-[9px] py-[5px] text-xs font-semibold hover:bg-white/10"
           >
             <HeartIcon /> My Favourites
             {favourites.length > 0 ? <span>({favourites.length})</span> : null}
           </Link>
         </nav>
-        <div className="mt-auto p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <div className="mt-auto p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <a
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[48px] items-center justify-center rounded-lg bg-accent px-4 font-bold text-[#12202e]"
+            className="flex min-h-[32px] items-center justify-center rounded-md bg-accent px-4 text-xs font-bold text-[#12202e]"
           >
             Book a Visit
           </a>
           {site.phone ? (
-            <a href={`tel:${site.phone.replace(/[^+0-9]/g, "")}`} className="mt-3 flex min-h-[48px] items-center justify-center rounded-lg border-2 border-white px-4 font-bold text-white">
+            <a href={`tel:${site.phone.replace(/[^+0-9]/g, "")}`} className="mt-2 flex min-h-[32px] items-center justify-center rounded-md border-2 border-white px-4 text-xs font-bold text-white">
               Call {site.phone}
             </a>
           ) : null}

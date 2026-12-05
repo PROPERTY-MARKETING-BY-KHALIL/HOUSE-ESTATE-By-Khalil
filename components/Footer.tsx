@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/data/site";
+import { logoReversed } from "@/data/branding";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -8,13 +9,14 @@ export default function Footer() {
     <footer className="mt-16 bg-primary text-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 md:grid-cols-3">
         <div>
-          {site.branding.logoReversed ? (
+          {logoReversed ? (
             // The reversed lockup (white mark + wordmark on deep blue) is
             // made for this dark footer; it already contains the wordmark,
-            // so the text name is not repeated next to it.
+            // so the text name is not repeated next to it. Data URI (see
+            // data/branding.ts) so it renders on any deploy.
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={site.branding.logoReversed}
+              src={logoReversed}
               alt={site.name}
               className="h-32 w-32 rounded-lg"
             />
@@ -83,7 +85,9 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/20 py-4 text-center text-[13px] opacity-85">
-        &copy; {year} {site.name}. All rights reserved.
+        {/* One template string so the spaces in "© {year} {name}" can never
+            be eaten by JSX whitespace trimming. */}
+        {`© ${year} ${site.name}. All rights reserved.`}
       </div>
     </footer>
   );

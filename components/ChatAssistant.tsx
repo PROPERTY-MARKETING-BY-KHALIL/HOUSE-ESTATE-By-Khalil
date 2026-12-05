@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { site } from "@/data/site";
+import { logoIcon } from "@/data/branding";
+import { listingImages } from "@/data/listing-images";
 import { listings, REPRESENTATIVE_LABEL } from "@/data/listings";
 import type { Listing } from "@/data/listings";
 
@@ -134,15 +136,16 @@ function Icon({ d, size = 22 }: { d: string; size?: number }) {
   );
 }
 
-// Assistant avatar: the agency's real icon-only logo when branding assets
-// were supplied in the intake, otherwise the generated house mark in a
-// white circle (the pre-branding fallback).
+// Assistant avatar: the agency's real icon-only logo (data URI from
+// data/branding.ts, so it renders on any deploy) when branding assets were
+// supplied in the intake, otherwise the generated house mark in a white
+// circle (the pre-branding fallback).
 function AssistantAvatar({ px, iconSize, extra = "" }: { px: number; iconSize: number; extra?: string }) {
-  if (site.branding.logoIcon) {
+  if (logoIcon) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={site.branding.logoIcon}
+        src={logoIcon}
         alt=""
         aria-hidden="true"
         style={{ width: px, height: px }}
@@ -665,12 +668,14 @@ export default function ChatAssistant() {
 
   function PropertyCard({ l }: { l: Listing }) {
     const unavail = isUnavailable(l);
+    // Local photos ride as data URIs (data/listing-images.ts); see ListingCard.
+    const imgSrc = listingImages[l.slug] || l.imageSrc;
     return (
       <div className="mt-2 w-full overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-line">
         <div className="relative h-[110px] bg-primary/10">
-          {l.imageSrc ? (
+          {imgSrc ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={l.imageSrc} alt={l.title} loading="lazy" className="h-full w-full object-cover" />
+            <img src={imgSrc} alt={l.title} loading="lazy" className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-primary/40">
               <Icon d={PATHS.house} size={30} />
@@ -752,14 +757,16 @@ export default function ChatAssistant() {
           <div className="flex items-center gap-2 bg-primary px-3 py-2.5 text-white">
             <AssistantAvatar px={32} iconSize={18} />
             <div className="min-w-0 flex-1">
-              <p className="flex items-center gap-1.5 font-display text-sm font-semibold leading-tight">
-                <span className="truncate">{site.chatAssistant.name}</span>
+              {/* Two stacked lines: the assistant name in full (13px, never
+                  cut off) over the "Assistant · Online" status line. */}
+              <p className="flex items-center gap-1.5 font-display text-[13px] font-semibold leading-tight">
+                <span>{site.chatAssistant.name}</span>
                 <span className="shrink-0 rounded bg-accent px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-[#12202e]">
                   AI
                 </span>
               </p>
               <p className="flex items-center gap-1.5 text-[10px] opacity-90">
-                <span className="h-1.5 w-1.5 rounded-full bg-green-400" aria-hidden="true" /> Online
+                <span className="h-1.5 w-1.5 rounded-full bg-green-400" aria-hidden="true" /> Assistant · Online
               </p>
             </div>
             <button
@@ -952,11 +959,11 @@ export default function ChatAssistant() {
                     <Icon d={PATHS.send} size={16} />
                   </button>
                 </form>
-                <div className="mt-1 flex items-center justify-between gap-2 px-1 text-[10px] text-muted">
+                <div className="mt-1 flex flex-col gap-0.5 px-1 text-[10px] text-muted">
                   <button
                     type="button"
                     onClick={() => openLead(currentRef.current)}
-                    className="flex items-center gap-1 font-semibold text-primary"
+                    className="flex items-center gap-1 self-start font-semibold text-primary"
                   >
                     <Icon d={PATHS.headset} size={13} /> Talk to our team
                   </button>

@@ -34,8 +34,8 @@ export default function FaqAccordion() {
       q: "How do I book a visit to a property?",
       a: (
         <>
-          Pick any listing and tap <strong>Enquire on WhatsApp</strong>, or message us
-          {site.phone ? <> on <a className="font-semibold text-primary" href={`tel:${site.phone.replace(/[^+0-9]/g, "")}`}>{site.phone}</a></> : null}.
+          Pick any listing and tap <strong>Enquire on WhatsApp</strong>, or message us{" "}
+          {site.phone ? <>on <a className="font-semibold text-primary" href={`tel:${site.phone.replace(/[^+0-9]/g, "")}`}>{site.phone}</a></> : null}.
           We will confirm a time that suits you.
         </>
       ),

@@ -1,8 +1,8 @@
 # QA Report — Next.js / Vercel build (House & Estate)
 
-Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **98/98 PASS**
+Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **112/112 PASS**
 
-- [PASS] All required Next.js project files exist — 41 files
+- [PASS] All required Next.js project files exist — 43 files
 - [PASS] package.json parses and pins next/react/react-dom — next=14.2.35, react=18.3.1
 - [PASS] devDependencies include typescript, tailwindcss, postcss, autoprefixer, @types/react, @types/node
 - [PASS] vercel.json sets framework: nextjs
@@ -24,7 +24,7 @@ Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **98/98 PASS**
 - [PASS] No 'Book Your Plot' CTA when the agency has no plot listings — CTA is inventory-driven
 - [PASS] No AI-assistant legal text when the module is disabled
 - [PASS] Representative-photo label wired in card + detail page with exact text
-- [PASS] Footer copyright uses the current year (dynamic getFullYear)
+- [PASS] Footer copyright: '© {year} {name}' as one template string (spaces cannot be trimmed by JSX)
 - [PASS] Animated counters rendered only when stats exist — no stats in intake — counters section omitted
 - [PASS] Rate table rendered only when rates exist
 - [PASS] Agency WhatsApp number present in data/site.ts
@@ -96,11 +96,25 @@ Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **98/98 PASS**
 - [PASS] Branding: data/site.ts carries the copied logo paths
 - [PASS] Branding: favicon wired as app/icon.png AND public/favicon.png (byte-identical)
 - [PASS] Branding: social-dp wired as app/apple-icon.png (byte-identical)
-- [PASS] Branding: header renders the real horizontal logo when present, SVG + wordmark fallback kept
-- [PASS] Branding: footer uses the reversed logo on dark when present (text-name fallback kept)
-- [PASS] Branding: chat assistant avatars use the icon-only logo mark (AssistantAvatar)
-- [PASS] Branding: About page shows the website hero graphic banner (byte-identical copy)
+- [PASS] Branding: header renders the real horizontal logo (data URI) when present, SVG + wordmark fallback kept
+- [PASS] Branding: footer uses the reversed logo (data URI) on dark when present (text-name fallback kept)
+- [PASS] Branding: chat assistant avatars use the icon-only logo mark (data URI, AssistantAvatar)
+- [PASS] Branding: About page shows the website hero graphic banner (data URI; byte-identical copy kept)
+- [PASS] Data URIs: data/branding.ts exports all five branding constants
+- [PASS] Data URIs: logo constants carry real data:image payloads (not /branding/ paths)
+- [PASS] Data URIs: no component references /branding/ paths or site.branding (data URIs only)
+- [PASS] Favicon: layout metadata icons use the logoSocialDp data URI (works on any deploy)
+- [PASS] Data URIs: every local-photo listing has an embedded data URI keyed by slug — 2 local-photo listings embedded
+- [PASS] Data URIs: card + detail + chat property card resolve listingImages[slug] first
+- [PASS] Price: ONE source of truth — card + detail both render priceLabel, neither formats pricePkr
+- [PASS] Price: data consistency — 'Price on request' only when there is truly no numeric price — card and detail always agree
+- [PASS] Text defect fixed: FAQ reads 'message us on …' (explicit JSX space, no 'uson')
+- [PASS] Compact drawer: nav rows 34px / 12px with 6px gaps; CTA buttons 32px / 12px
+- [PASS] Compact drawer: desktop header nav untouched (44px targets remain)
+- [PASS] Chat polish: header title stacked, full name at 13px (no truncation) + 'Assistant · Online' line
+- [PASS] Chat polish: footer stacked — 'Talk to our team' row above the 10px disclaimer row
+- [PASS] Hero: entrance animation ENDS at full opacity (forwards fill, keyframe to opacity 1)
 
 ## npm build
 
-**PASS** — `npm install` clean (104 packages), Next 14.2.35 compiled + type-checked, **28/28 routes** generated (16 listing detail pages SSG; /projects dynamic; /icon.png and /apple-icon.png served from the branding favicon/social-dp). Branding build: 9 branding files wired (8 logos + About hero graphic), public/branding/ populated, header/footer/chat/About all render the real logo material.
+**PASS** — `npm install` (104 packages) + `npm run build` (Next.js 14.2.35): compiled successfully, type-check clean, 30/30 pages generated (16 listing detail pages SSG + /icon.png + /apple-icon.png routes). Verified in the built HTML/JS: header + footer logos render from data URIs (8 data:image/png payloads on the home page), favicon served as a data URI, both local-photo listing pages embed their data:image/jpeg photo, footer renders "© 2026 House & Estate", FAQ renders "message us on …" (no "uson"), chat chunk carries the stacked "Assistant · Online" header. Demo regression (no branding assets): QA 109/109 PASS.

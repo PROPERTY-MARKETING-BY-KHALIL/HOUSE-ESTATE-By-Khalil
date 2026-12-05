@@ -20,6 +20,7 @@ export interface Listing {
   description: string;
   excerpt: string;
   imageSrc: string;
+  images: string[];
   imageNote: string;
 }
 
@@ -49,6 +50,9 @@ export const listings: Listing[] = [
     "description": "Shop available for rent in Gulistan-e-Jauhar Block 14, Karachi. Listed by House & Estate on Zameen.com (Property ID 50652238). Contact House & Estate for rent and visit details.",
     "excerpt": "Shop available for rent in Gulistan-e-Jauhar Block 14, Karachi. Listed by House & Estate on Zameen.com (Property ID 50652238). Contact House & Estate…",
     "imageSrc": "https://media.zameen.com/thumbnails/306716794-800x600.jpeg",
+    "images": [
+      "https://media.zameen.com/thumbnails/306716794-800x600.jpeg"
+    ],
     "imageNote": "representative"
   },
   {
@@ -76,6 +80,9 @@ export const listings: Listing[] = [
     "description": "Bungalow available for sale in Bahadurabad, Karachi: 400 sq. yd., ground plus two, 13 rooms, 3 kitchens, 2 car parking, beautiful location, fully renovated. Listed by House & Estate on Zameen.com (ID 54995224).",
     "excerpt": "Bungalow available for sale in Bahadurabad, Karachi: 400 sq. yd., ground plus two, 13 rooms, 3 kitchens, 2 car parking, beautiful location, fully…",
     "imageSrc": "https://media.zameen.com/thumbnails/307181619-800x600.jpeg",
+    "images": [
+      "https://media.zameen.com/thumbnails/307181619-800x600.jpeg"
+    ],
     "imageNote": "representative"
   },
   {
@@ -103,6 +110,9 @@ export const listings: Listing[] = [
     "description": "Chance deal: 500 square yards house in DHA Phase 5, Karachi. Stylish luxury kitchen with separate dirty kitchen, spacious lounge, huge dining area, bedrooms with attached baths. Listed by House & Estate on Zameen.com (ID 54934519).",
     "excerpt": "Chance deal: 500 square yards house in DHA Phase 5, Karachi. Stylish luxury kitchen with separate dirty kitchen, spacious lounge, huge dining area,…",
     "imageSrc": "https://media.zameen.com/thumbnails/301031751-800x600.jpeg",
+    "images": [
+      "https://media.zameen.com/thumbnails/301031751-800x600.jpeg"
+    ],
     "imageNote": "representative"
   },
   {
@@ -130,6 +140,9 @@ export const listings: Listing[] = [
     "description": "Portion available for sale in Bahadurabad, Karachi: 4 Bed D/D, 4 attach bath, open kitchen, big lounge, west open, corner. Beautiful location and house. Listed by House & Estate on Zameen.com (ID 54812707).",
     "excerpt": "Portion available for sale in Bahadurabad, Karachi: 4 Bed D/D, 4 attach bath, open kitchen, big lounge, west open, corner. Beautiful location and…",
     "imageSrc": "https://media.zameen.com/thumbnails/307181619-800x600.jpeg",
+    "images": [
+      "https://media.zameen.com/thumbnails/307181619-800x600.jpeg"
+    ],
     "imageNote": "representative"
   },
   {
@@ -157,6 +170,9 @@ export const listings: Listing[] = [
     "description": "4 Bed DD portion for sale near Sharfabad, Bahadurabad: 4 attach bath, big lounge, fully renovated portion, 1 reserve car parking, west and east corner portion, VIP location. Listed by House & Estate on Zameen.com (ID 54363963).",
     "excerpt": "4 Bed DD portion for sale near Sharfabad, Bahadurabad: 4 attach bath, big lounge, fully renovated portion, 1 reserve car parking, west and east…",
     "imageSrc": "https://media.zameen.com/thumbnails/307476174-800x600.jpeg",
+    "images": [
+      "https://media.zameen.com/thumbnails/307476174-800x600.jpeg"
+    ],
     "imageNote": "representative"
   },
   {
@@ -184,6 +200,9 @@ export const listings: Listing[] = [
     "description": "2 bed D/D flat for sale in Bahadurabad, Karachi: 1,100 sq. ft., 1st floor, 1 parking available, west open flat, tile flooring, good location. Listed by House & Estate on Zameen.com (ID 54132251).",
     "excerpt": "2 bed D/D flat for sale in Bahadurabad, Karachi: 1,100 sq. ft., 1st floor, 1 parking available, west open flat, tile flooring, good location. Listed…",
     "imageSrc": "https://media.zameen.com/thumbnails/300220605-800x600.jpeg",
+    "images": [
+      "https://media.zameen.com/thumbnails/300220605-800x600.jpeg"
+    ],
     "imageNote": "representative"
   },
   {
@@ -211,6 +230,9 @@ export const listings: Listing[] = [
     "description": "4 bed D/D flat available for sale in Bahadurabad, Karachi: 1st floor, park facing, west open, sweet water in building, 1 car parking available, well maintained flat, VIP location. Listed by House & Estate on Zameen.com (ID 53450621).",
     "excerpt": "4 bed D/D flat available for sale in Bahadurabad, Karachi: 1st floor, park facing, west open, sweet water in building, 1 car parking available, well…",
     "imageSrc": "/assets/portion-dhoraji-2.jpg",
+    "images": [
+      "/assets/portion-dhoraji-2.jpg"
+    ],
     "imageNote": "representative"
   },
   {
@@ -238,6 +260,9 @@ export const listings: Listing[] = [
     "description": "3 Bed D/L flat available for rent in Bahadurabad, Karachi: lift, car parking, generator available, west open, main Shaheed-e-Millat, big flat, open kitchen, beautiful location. Listed by House & Estate on Zameen.com (ID 54984834).",
     "excerpt": "3 Bed D/L flat available for rent in Bahadurabad, Karachi: lift, car parking, generator available, west open, main Shaheed-e-Millat, big flat, open…",
     "imageSrc": "https://media.zameen.com/thumbnails/301031751-800x600.jpeg",
+    "images": [
+      "https://media.zameen.com/thumbnails/301031751-800x600.jpeg"
+    ],
     "imageNote": "representative"
   },
   {
@@ -265,6 +290,9 @@ export const listings: Listing[] = [
     "description": "Town house available for rent in SMCHS, Karachi: 4 Bed D/D with attach bath, corner bungalow, ground plus 1 with basement, open and modern kitchen, big hall, 2 car parking. Listed by House & Estate on Zameen.com (ID 54944437).",
     "excerpt": "Town house available for rent in SMCHS, Karachi: 4 Bed D/D with attach bath, corner bungalow, ground plus 1 with basement, open and modern kitchen,…",
     "imageSrc": "https://media.zameen.com/thumbnails/307476174-800x600.jpeg",
+    "images": [
+      "https://media.zameen.com/thumbnails/307476174-800x600.jpeg"
+    ],
     "imageNote": "representative"
   },
   {
@@ -291,6 +319,9 @@ export const listings: Listing[] = [
     "description": "3 Bed D/D portion for rent in Dhoraji Colony, Karachi: 3 attach bath, brand new upper portion, open kitchen, parking. Listed by House & Estate on Zameen.com.",
     "excerpt": "3 Bed D/D portion for rent in Dhoraji Colony, Karachi: 3 attach bath, brand new upper portion, open kitchen, parking. Listed by House & Estate on…",
     "imageSrc": "https://media.zameen.com/thumbnails/300220605-800x600.jpeg",
+    "images": [
+      "https://media.zameen.com/thumbnails/300220605-800x600.jpeg"
+    ],
     "imageNote": ""
   },
   {
@@ -317,6 +348,9 @@ export const listings: Listing[] = [
     "description": "4 Bed D/D portion for rent near Hill Park / Shahrah-e-Faisal, Karachi: 1st floor, 400 sq. yd., huge size, 1 car parking, big lounge. Listed by House & Estate on Zameen.com.",
     "excerpt": "4 Bed D/D portion for rent near Hill Park / Shahrah-e-Faisal, Karachi: 1st floor, 400 sq. yd., huge size, 1 car parking, big lounge. Listed by House…",
     "imageSrc": "https://media.zameen.com/thumbnails/301031751-800x600.jpeg",
+    "images": [
+      "https://media.zameen.com/thumbnails/301031751-800x600.jpeg"
+    ],
     "imageNote": ""
   },
   {
@@ -343,6 +377,9 @@ export const listings: Listing[] = [
     "description": "3 Bed DD portion for rent in Bahadurabad, Karachi: 4 attach bath, 2 balcony, pure west open, big lounge, open kitchen. Listed by House & Estate on Zameen.com.",
     "excerpt": "3 Bed DD portion for rent in Bahadurabad, Karachi: 4 attach bath, 2 balcony, pure west open, big lounge, open kitchen. Listed by House & Estate on…",
     "imageSrc": "https://media.zameen.com/thumbnails/307181619-800x600.jpeg",
+    "images": [
+      "https://media.zameen.com/thumbnails/307181619-800x600.jpeg"
+    ],
     "imageNote": ""
   },
   {
@@ -369,6 +406,9 @@ export const listings: Listing[] = [
     "description": "4 Bed D/D portion for rent in Sharfabad, Karachi: 4 attach bath, big lounge, open kitchen, 1 car parking, separate. Listed by House & Estate on Zameen.com.",
     "excerpt": "4 Bed D/D portion for rent in Sharfabad, Karachi: 4 attach bath, big lounge, open kitchen, 1 car parking, separate. Listed by House & Estate on…",
     "imageSrc": "https://media.zameen.com/thumbnails/307476174-800x600.jpeg",
+    "images": [
+      "https://media.zameen.com/thumbnails/307476174-800x600.jpeg"
+    ],
     "imageNote": ""
   },
   {
@@ -395,6 +435,9 @@ export const listings: Listing[] = [
     "description": "3 bed D/L portion available for rent in Dhoraji Colony, Karachi: 1st floor, west and east open, open and big lounge. Listed by House & Estate on Zameen.com.",
     "excerpt": "3 bed D/L portion available for rent in Dhoraji Colony, Karachi: 1st floor, west and east open, open and big lounge. Listed by House & Estate on…",
     "imageSrc": "/assets/portion-dhoraji-2.jpg",
+    "images": [
+      "/assets/portion-dhoraji-2.jpg"
+    ],
     "imageNote": ""
   },
   {
@@ -422,6 +465,9 @@ export const listings: Listing[] = [
     "description": "Premium 2,000 sq. ft. showroom with an impressive 22 ft. front on one of Karachi's busiest commercial roads, Chandni Chowk, near Liaquat National Hospital. Ideal for fast food restaurants, laboratories, tile showrooms, retail brands and other commercial businesses. Note: this listing is marked 'no longer available' on Zameen.com (ID 54687198) - contact House & Estate for similar options.",
     "excerpt": "Premium 2,000 sq. ft. showroom with an impressive 22 ft. front on one of Karachi's busiest commercial roads, Chandni Chowk, near Liaquat National…",
     "imageSrc": "https://media.zameen.com/thumbnails/306716794-800x600.jpeg",
+    "images": [
+      "https://media.zameen.com/thumbnails/306716794-800x600.jpeg"
+    ],
     "imageNote": ""
   },
   {
@@ -449,6 +495,9 @@ export const listings: Listing[] = [
     "description": "Showroom 400 yards, ground floor with 18 ft height and basement with 10 ft height, for sale in Scheme 33, Karachi. Rental income Rs. 14,50,000 per month; demand Rs. 34 crore. Note: this listing is marked 'no longer available' on Zameen.com (ID 54494238) - contact House & Estate for similar investment options.",
     "excerpt": "Showroom 400 yards, ground floor with 18 ft height and basement with 10 ft height, for sale in Scheme 33, Karachi. Rental income Rs. 14,50,000 per…",
     "imageSrc": "https://media.zameen.com/thumbnails/306716794-800x600.jpeg",
+    "images": [
+      "https://media.zameen.com/thumbnails/306716794-800x600.jpeg"
+    ],
     "imageNote": "representative"
   }
 ];

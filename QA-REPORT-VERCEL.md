@@ -1,8 +1,8 @@
 # QA Report — Next.js / Vercel build (House & Estate)
 
-Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **116/116 PASS**
+Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **136/136 PASS**
 
-- [PASS] All required Next.js project files exist — 43 files
+- [PASS] All required Next.js project files exist — 44 files
 - [PASS] package.json parses and pins next/react/react-dom — next=14.2.35, react=18.3.1
 - [PASS] devDependencies include typescript, tailwindcss, postcss, autoprefixer, @types/react, @types/node
 - [PASS] vercel.json sets framework: nextjs
@@ -30,7 +30,7 @@ Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **116/116 PASS**
 - [PASS] Agency WhatsApp number present in data/site.ts
 - [PASS] LeadForm saves to localStorage and opens a WhatsApp handoff
 - [PASS] Every local listing image exists under public/ — 2 local, 14 CDN
-- [PASS] Sticky mobile bottom action bar (Call / WhatsApp / Listings, mobile-only, safe-area)
+- [PASS] Sticky mobile bottom action bar (Home / Call / WhatsApp / Listings, mobile-only, safe-area)
 - [PASS] Header sticky on mobile only, non-sticky on desktop (design-brief conflict rule)
 - [PASS] Mobile hamburger drawer present in header
 - [PASS] Tap targets: header >= 44px; filters use the compact 30px floor (chatbot size system)
@@ -109,7 +109,7 @@ Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **116/116 PASS**
 - [PASS] Price: ONE source of truth — card + detail both render priceLabel, neither formats pricePkr
 - [PASS] Price: data consistency — 'Price on request' only when there is truly no numeric price — card and detail always agree
 - [PASS] Text defect fixed: FAQ reads 'message us on …' (explicit JSX space, no 'uson')
-- [PASS] Compact drawer: nav rows 34px / 12px with 6px gaps; CTA buttons 32px / 12px
+- [PASS] Compact drawer: superseded by the §15 drawer spec (32px rows, 260px cap)
 - [PASS] Compact drawer: desktop header nav untouched (44px targets remain)
 - [PASS] Chat polish: header title stacked, full name at 13px (no truncation) + 'Assistant · Online' line
 - [PASS] Chat polish: footer stacked — 'Talk to our team' row above the 10px disclaimer row
@@ -118,7 +118,29 @@ Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **116/116 PASS**
 - [PASS] Icon routes: favicon route decodes the embedded base64 and serves image/png with a long cache
 - [PASS] Icon routes: apple-touch route decodes the embedded base64 and serves image/png with a long cache
 - [PASS] Icon routes: data/branding.ts exports the raw base64 constants the routes import (non-empty)
+- [PASS] Drawer: width capped at 260px / 70vw (page stays partly visible; no 78%/max-w-xs)
+- [PASS] Drawer: rows 32px / 12px, 5px 9px padding, 4px gaps, 12px inner padding
+- [PASS] Drawer: header compact — 44px bar, 28px logo, 14px name, 30px close button
+- [PASS] Drawer: 100dvh internal layout — nav flex-1 scrollable, CTA in flow with safe-area padding
+- [PASS] Drawer: portalled to <body> above bottom bar (z-50) and chat launcher/panel (z-[60]/z-[70])
+- [PASS] Drawer: body scroll locked while open
+- [PASS] Bottom bar: 4 evenly-spaced items — Home (href '/'), Call, WhatsApp, Listings
+- [PASS] Gallery: ListingGallery component exists and the detail page renders it
+- [PASS] Gallery: every listing carries an images[] array in data (primary photo included) — 16 photos across 16 listings
+- [PASS] Gallery: listing-images.ts exports a resolved listingGalleries array per listing — all galleries resolved
+- [PASS] Gallery: lightbox is a portalled dialog (aria-modal) with body scroll lock
+- [PASS] Gallery: keyboard navigation — Esc closes/back, arrow keys move between photos
+- [PASS] Gallery: touch swipe handlers drive prev/next (stage + lightbox)
+- [PASS] Gallery: zoom — double-tap/double-click toggle + pinch/pan pointer handlers + transform scale
+- [PASS] Gallery: photo counter ('i / n') renders on the stage badge and in the lightbox header
+- [PASS] Gallery: single-photo affordance — 'View photo' expand badge when there is one photo
+- [PASS] Gallery: multi-photo controls conditional — arrows, thumbnail strip and All-photos grid only when total > 1
+- [PASS] Gallery: representative label renders inside the gallery AND the lightbox (import + stage + viewer)
+- [PASS] Gallery: card photo-count badge renders only when a listing has >1 photos
+- [PASS] Gallery: close control is a 44px target with an accessible label
 
 ## npm build
 
-PASS — `npm install` clean (104 packages), Next 14.2.35 compile + type-check clean, 32/32 static pages. Route list includes `/apple-touch-icon.png` (new route handler, static) alongside the `/icon.png` + `/apple-icon.png` file conventions. `/favicon.ico` is not printed in the route table but was verified live against the production server (`npm run start`): HTTP 200, Content-Type image/png, 13,592 bytes (128x128 logo), Cache-Control `public, max-age=31536000, immutable` — same for `/apple-touch-icon.png`.
+**PASS** — `npm install` (104 packages) + `npm run build` (Next.js 14.2.35): compiled successfully, type-check clean, all routes prerendered incl. 16/16 listing detail pages (SSG). Gallery/lightbox round (Dec 2026).
+
+**PASS (mobile drawer + Home bottom-bar round, Dec 2026)** — production build of the regenerated source passed (exit 0, 32/32 pages), and the build was self-tested at a real mobile viewport (390×844 and 390×700, CDP device emulation, screenshots in `output/mobile-test/`): drawer is 260px / 66.7% wide at z-120 above the chat launcher and bottom bar, all 8 menu items + both CTAs visible with nothing hidden, body scroll locked while open; bottom bar shows 4 evenly-spaced items (Home / Call / WhatsApp / Listings) with Home's active state on the homepage.

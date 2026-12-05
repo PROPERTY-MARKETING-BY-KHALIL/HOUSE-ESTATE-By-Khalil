@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { site } from "@/data/site";
 import { logoHorizontal, logoIcon } from "@/data/branding";
@@ -26,10 +27,106 @@ function HeartIcon({ className }: { className?: string }) {
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const { favourites } = useFavourites();
   const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
     "Assalam-o-Alaikum, I want to book a visit."
   )}`;
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  // Lock body scroll while the drawer is open.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open ]);
+  // The drawer is portalled to <body>: inside the sticky header it would be
+  // trapped in the header's stacking context (z-50) and the chat launcher
+  // (z-[60]) and sticky bottom bar (z-50) painted OVER it. At body level its
+  // own z-[110]/z-[120] wins over both, so nothing floats on top of it and
+  // its CTA block is never hidden under the bottom bar.
+  const drawer = (
+    <>
+      <div
+        className={`fixed inset-0 z-[110] bg-black/50 transition-opacity duration-300 md:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        onClick={() => setOpen(false)}
+        aria-hidden="true"
+      />
+      <aside
+        className={`fixed right-0 top-0 z-[120] flex h-[100dvh] w-[70vw] max-w-[260px] flex-col bg-primary text-white shadow-2xl transition-transform duration-300 md:hidden ${
+          open ? "translate-x-0" : "translate-x-full"
+        }`}
+        aria-hidden={!open}
+      >
+        <div className="flex h-11 shrink-0 items-center justify-between px-3">
+          <span className="flex items-center gap-2 text-sm font-extrabold">
+            {logoIcon ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={logoIcon} alt="" aria-hidden="true" className="h-7 w-7 rounded-full object-cover" />
+            ) : null}
+            {site.logoText}
+          </span>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close menu"
+            className="flex h-[30px] w-[30px] items-center justify-center rounded-full hover:bg-white/10"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+            </svg>
+          </button>
+        </div>
+        {/* Compact drawer (WORKFLOW §6): at most 260px / 70vw wide so the
+            page stays partly visible; rows 32px / 12px / 5px 9px padding /
+            6px radius / 4px gaps; 12px inner padding. Internal layout is
+            header (fixed 44px) + nav (flex-1, scrolls if ever needed) +
+            CTA block in flow with safe-area bottom padding — all 8 items
+            and both CTAs fit a 700px-tall phone with room to spare. */}
+        <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-3">
+          {NAV.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="flex h-8 min-h-[32px] items-center rounded-md px-[9px] py-[5px] text-xs font-semibold hover:bg-white/10"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link
+            href="/projects?fav=1"
+            onClick={() => setOpen(false)}
+            className="flex h-8 min-h-[32px] items-center gap-1.5 rounded-md px-[9px] py-[5px] text-xs font-semibold hover:bg-white/10"
+          >
+            <HeartIcon /> My Favourites
+            {favourites.length > 0 ? <span>({favourites.length})</span> : null}
+          </Link>
+        </nav>
+        <div className="shrink-0 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <a
+            href={wa}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-[32px] items-center justify-center rounded-md bg-accent px-4 text-xs font-bold text-[#12202e]"
+          >
+            Book a Visit
+          </a>
+          {site.phone ? (
+            <a href={`tel:${site.phone.replace(/[^+0-9]/g, "")}`} className="mt-2 flex min-h-[32px] items-center justify-center rounded-md border-2 border-white px-4 text-xs font-bold text-white">
+              Call {site.phone}
+            </a>
+          ) : null}
+        </div>
+      </aside>
+    </>
+  );
   return (
     <header className="sticky top-0 z-50 bg-primary text-white shadow-md md:static">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5 sm:px-5">
@@ -103,78 +200,8 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile slide-in drawer */}
-      <div
-        className={`fixed inset-0 z-[60] bg-black/50 transition-opacity duration-300 md:hidden ${
-          open ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
-        onClick={() => setOpen(false)}
-        aria-hidden="true"
-      />
-      <aside
-        className={`fixed inset-y-0 right-0 z-[70] flex w-[78%] max-w-xs flex-col bg-primary text-white shadow-2xl transition-transform duration-300 md:hidden ${
-          open ? "translate-x-0" : "translate-x-full"
-        }`}
-        aria-hidden={!open}
-      >
-        <div className="flex items-center justify-between px-4 py-3">
-          <span className="flex items-center gap-2 text-lg font-extrabold">
-            {logoIcon ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={logoIcon} alt="" aria-hidden="true" className="h-8 w-8 rounded-full object-cover" />
-            ) : null}
-            {site.logoText}
-          </span>
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            aria-label="Close menu"
-            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10"
-          >
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-              <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
-            </svg>
-          </button>
-        </div>
-        {/* Drawer rows + CTAs use the compact chatbot size system (WORKFLOW
-            §6): rows ~34px / 12px text / 5px 9px padding / 6px radius /
-            6px gaps; CTA buttons 32px / 12px. Desktop header is untouched. */}
-        <nav className="flex flex-col gap-1.5 px-3">
-          {NAV.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="flex min-h-[34px] items-center rounded-md px-[9px] py-[5px] text-xs font-semibold hover:bg-white/10"
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link
-            href="/projects?fav=1"
-            onClick={() => setOpen(false)}
-            className="flex min-h-[34px] items-center gap-1.5 rounded-md px-[9px] py-[5px] text-xs font-semibold hover:bg-white/10"
-          >
-            <HeartIcon /> My Favourites
-            {favourites.length > 0 ? <span>({favourites.length})</span> : null}
-          </Link>
-        </nav>
-        <div className="mt-auto p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          <a
-            href={wa}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-[32px] items-center justify-center rounded-md bg-accent px-4 text-xs font-bold text-[#12202e]"
-          >
-            Book a Visit
-          </a>
-          {site.phone ? (
-            <a href={`tel:${site.phone.replace(/[^+0-9]/g, "")}`} className="mt-2 flex min-h-[32px] items-center justify-center rounded-md border-2 border-white px-4 text-xs font-bold text-white">
-              Call {site.phone}
-            </a>
-          ) : null}
-        </div>
-      </aside>
+      {/* Mobile slide-in drawer — portalled to <body> (see drawer above) */}
+      {mounted ? createPortal(drawer, document.body) : null}
     </header>
   );
 }

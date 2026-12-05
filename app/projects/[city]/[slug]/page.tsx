@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { listings, REPRESENTATIVE_LABEL } from "@/data/listings";
-import { listingImages } from "@/data/listing-images";
+import { listings } from "@/data/listings";
+import { listingImages, listingGalleries } from "@/data/listing-images";
 import { site } from "@/data/site";
+import ListingGallery from "@/components/ListingGallery";
 
 export function generateStaticParams() {
   return listings.map((l) => ({ city: l.citySlug, slug: l.slug }));
@@ -55,15 +56,13 @@ export default function ProjectDetailPage({
       </p>
       <h1 className="mt-2 font-display text-3xl font-semibold leading-[1.2] sm:text-4xl">{l.title}</h1>
       <p className="mt-2 text-lg font-bold text-primary">{l.priceLabel}</p>
-      {imgSrc ? (
-        <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-xl bg-paper sm:aspect-[21/9]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={imgSrc} alt={l.title} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-        </div>
-      ) : null}
-      {l.imageNote === "representative" ? (
-        <p className="mt-2 text-sm italic text-muted">{REPRESENTATIVE_LABEL}</p>
-      ) : null}
+      <div className="mt-6">
+        <ListingGallery
+          images={listingGalleries[l.slug] ?? (imgSrc ? [imgSrc] : [])}
+          title={l.title}
+          representative={l.imageNote === "representative"}
+        />
+      </div>
       {specs.length > 0 ? (
         <p className="mt-5 text-[15px] text-muted">
           {specs.map((s, i) => (

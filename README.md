@@ -30,7 +30,8 @@ npm start       # serve the production build
   (filters incl. favourites-only), LeadForm, WhatsAppFloat, Counters,
   Reveal (scroll animations), HeroSearch, AreasMarquee, TrustStrip,
   BentoGrid, AffordabilityCalculator, FaqAccordion, MobileBottomBar,
-  BackToTop.
+  BackToTop, ChatAssistant (guided rule-based chat assistant,
+  mounted only when the intake enables `chat_assistant`).
 - Design follows the factory Master Design Brief: Fraunces + Inter
   fonts, atmospheric patterned/gradient sections, bento grid, FAQ
   accordion, mobile-first layouts with 44px+ tap targets.
@@ -39,6 +40,12 @@ npm start       # serve the production build
 - Forms have no backend: a submission is saved to the visitor's
   `localStorage` (`estate_leads`) and opened as a pre-filled WhatsApp
   message to the agency number.
+- The site carries a built-in **chat assistant**
+  (“House & Estate Assistant”): a guided, rule-based assistant
+  that runs entirely in the visitor's browser from `data/listings.ts`
+  — no external AI API, no backend, no running cost. Its callback form
+  uses the same `estate_leads` localStorage store + WhatsApp handoff
+  as the other forms. See WORKFLOW.md §7.
 
 ## Listing photos
 

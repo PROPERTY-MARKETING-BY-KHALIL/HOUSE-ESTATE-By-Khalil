@@ -82,6 +82,20 @@ body {
   animation: float-pulse 2.6s ease-out infinite;
 }
 
+/* ---- Chat assistant (components/ChatAssistant.tsx) ---- */
+/* While the chat panel is open it sets data-chat-open on <body>; the
+   standalone WhatsApp float hides so the two never overlap. */
+body[data-chat-open="true"] .whatsapp-float {
+  display: none;
+}
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+.typing-dot {
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
+
 /* ---- Respect reduced-motion preferences ---- */
 @media (prefers-reduced-motion: reduce) {
   html {

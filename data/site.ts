@@ -85,7 +85,11 @@ export const site = {
     "text": "#1C2430",
     "onAccent": "#12202e"
   },
-  "aiAssistantEnabled": false
+  "aiAssistantEnabled": false,
+  "chatAssistant": {
+    "enabled": true,
+    "name": "House & Estate Assistant"
+  }
 } as const;
 
 export type Site = typeof site;

@@ -16,6 +16,14 @@ export default function PrivacyPage() {
         for a copy of your information, a correction, or deletion at any time by messaging 0332-3244021 
         with the words &ldquo;Delete my data&rdquo;.
       </p>
+        <p className="mt-4 max-w-3xl">
+          Our website chat assistant is a built-in, rule-based guide: it runs entirely
+          in your own browser using the property listings published on this website,
+          and it does not send your chat messages to an external AI service or store
+          them on a server. If you submit the assistant&rsquo;s callback form, your
+          details are handled exactly like our other forms — saved in your browser
+          (localStorage) and sent to us on WhatsApp when you submit.
+        </p>
     </section>
   );
 }

@@ -1,8 +1,8 @@
 # QA Report — Next.js / Vercel build (House & Estate)
 
-Generator: `build_vercel.py` · Date: 2026-12-04 · Result: **61/61 PASS**
+Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **74/74 PASS**
 
-- [PASS] All required Next.js project files exist — 40 files
+- [PASS] All required Next.js project files exist — 41 files
 - [PASS] package.json parses and pins next/react/react-dom — next=14.2.35, react=18.3.1
 - [PASS] devDependencies include typescript, tailwindcss, postcss, autoprefixer, @types/react, @types/node
 - [PASS] vercel.json sets framework: nextjs
@@ -63,7 +63,20 @@ Generator: `build_vercel.py` · Date: 2026-12-04 · Result: **61/61 PASS**
 - [PASS] Old bulky dropdown filter grid removed (no f-purpose/f-budget selects, <=2 selects remain)
 - [PASS] Size filter data-driven: sizeSqft parsed into listings data
 - [PASS] Bedroom filter derived from listing data (bedOptions with 5+ collapse)
+- [PASS] ChatAssistant component exists and is mounted in the layout behind the intake flag
+- [PASS] Chat assistant name in data/site.ts matches intake (or derived '<Business> Assistant')
+- [PASS] Chat welcome screen + all six quick actions present
+- [PASS] Chat budget parser handles crore / lakh / plain numbers
+- [PASS] Chat lead form fields present (name / phone / email / help + Request a call back)
+- [PASS] Chat lead saves to estate_leads localStorage and hands off to WhatsApp
+- [PASS] Chat availability honesty: unavailable caveat + on-request card badge wired
+- [PASS] Chat uses no external AI API (no provider URLs, no fetch calls)
+- [PASS] Chat typing indicator present (3 dots, 600ms delay)
+- [PASS] Chat panel is a full-screen sheet on mobile, 380px panel on desktop
+- [PASS] WhatsApp float hides while chat is open (data-chat-open hook)
+- [PASS] Chat property card links to the listing detail page
+- [PASS] Privacy copy for the chat assistant is truthful when enabled (in-browser, rule-based)
 
 ## npm build
 
-**PASS** — `npm install && npm run build` (Next.js 14.2.35): compiled successfully, type-check valid, 28/28 static pages generated (16 listing detail pages + 12 routes).
+**PASS** — `npm install` (104 packages) + `npm run build` (Next.js 14.2.35): compiled successfully, type-check valid, **28/28 static pages generated** (16 listing detail pages SSG; /projects dynamic). ChatAssistant ships in the shared layout chunk and mounts only because `chat_assistant.enabled` is true. Final regeneration after the build was byte-identical for the component.

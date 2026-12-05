@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import MobileBottomBar from "@/components/MobileBottomBar";
 import BackToTop from "@/components/BackToTop";
+import ChatAssistant from "@/components/ChatAssistant";
 import { site } from "@/data/site";
 
 // Master Design Brief typography: editorial serif display (Fraunces, the
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WhatsAppFloat />
         <BackToTop />
         <MobileBottomBar />
+        {site.chatAssistant.enabled ? <ChatAssistant /> : null}
       </body>
     </html>
   );

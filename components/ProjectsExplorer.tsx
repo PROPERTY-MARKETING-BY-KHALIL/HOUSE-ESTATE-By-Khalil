@@ -7,7 +7,11 @@ import type { Listing } from "@/data/listings";
 import ListingCard from "@/components/ListingCard";
 import { useFavourites } from "@/components/useFavourites";
 
-// Modern compact filter system (factory standard — see FILTER-RESEARCH.md):
+// Modern compact filter system (factory standard — see FILTER-RESEARCH.md).
+// Compact size system (same as the ChatAssistant, WORKFLOW §6): every filter
+// button/chip is 30px high / 11px text / 5px 9px padding / 6px radius / 5px
+// gap; panel controls 32px / 12px; pills 25px. 30px is the floor — smaller
+// would break tap usability on phones.
 // a slim sticky bar with one-click chips (purpose segmented control, type
 // chips, favourites) + a search field + ONE "Filters" button that opens a
 // single panel (popover on desktop, bottom sheet on mobile) holding the
@@ -53,7 +57,7 @@ function Chip({
       aria-pressed={active}
       aria-label={label}
       onClick={onClick}
-      className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition ${
+      className={`inline-flex h-[30px] min-h-[30px] shrink-0 items-center gap-[5px] whitespace-nowrap rounded-md px-[9px] py-[5px] text-[11px] font-semibold transition ${
         active
           ? "bg-primary text-white shadow-sm"
           : "bg-white text-ink ring-1 ring-line hover:ring-primary/60"
@@ -73,10 +77,10 @@ function PanelSection({
 }) {
   return (
     <div>
-      <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-muted">
+      <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-muted">
         {title}
       </p>
-      <div className="mt-2 flex flex-wrap gap-2">{children}</div>
+      <div className="mt-1.5 flex flex-wrap gap-[5px]">{children}</div>
     </div>
   );
 }
@@ -85,8 +89,8 @@ function HeartIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      width="17"
-      height="17"
+      width="13"
+      height="13"
       fill="currentColor"
       aria-hidden="true"
       className="shrink-0"
@@ -254,10 +258,10 @@ export default function ProjectsExplorer({
   return (
     <div>
       {/* Slim sticky filter bar — replaces the old full-width dropdown grid. */}
-      <div className="sticky top-16 z-30 -mx-4 border-b border-line bg-paper px-4 py-3 shadow-sm sm:-mx-5 sm:px-5 md:top-0">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="sticky top-16 z-30 -mx-4 border-b border-line bg-paper px-4 py-1.5 shadow-sm sm:-mx-5 sm:px-5 md:top-0">
+        <div className="flex flex-wrap items-center gap-1.5">
           <div
-            className="flex shrink-0 items-center rounded-full bg-white p-1 ring-1 ring-line"
+            className="flex shrink-0 items-center rounded-lg bg-white p-[3px] ring-1 ring-line"
             role="group"
             aria-label="Purpose"
           >
@@ -267,7 +271,7 @@ export default function ProjectsExplorer({
                 type="button"
                 aria-pressed={purpose === p}
                 onClick={() => setPurpose(p)}
-                className={`min-h-[44px] whitespace-nowrap rounded-full px-3.5 text-sm font-bold transition ${
+                className={`h-[30px] min-h-[30px] whitespace-nowrap rounded-md px-[9px] py-[5px] text-[11px] font-bold transition ${
                   purpose === p
                     ? "bg-primary text-white shadow-sm"
                     : "text-muted hover:text-ink"
@@ -281,14 +285,14 @@ export default function ProjectsExplorer({
             <span className="sr-only">Search properties</span>
             <svg
               viewBox="0 0 24 24"
-              width="18"
-              height="18"
+              width="13"
+              height="13"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
               strokeLinecap="round"
               aria-hidden="true"
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
+              className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-muted"
             >
               <circle cx="11" cy="11" r="7" />
               <path d="M21 21l-4.35-4.35" />
@@ -298,7 +302,7 @@ export default function ProjectsExplorer({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search area, project..."
-              className="min-h-[44px] w-full rounded-full border border-line bg-white py-2 pl-10 pr-3 text-[15px] font-normal"
+              className="h-[30px] min-h-[30px] w-full rounded-full border border-line bg-white py-[5px] pl-8 pr-2 text-[12px] font-normal"
             />
           </label>
           {hasPanelFilters ? (
@@ -307,12 +311,12 @@ export default function ProjectsExplorer({
               onClick={() => setPanelOpen((v) => !v)}
               aria-expanded={panelOpen}
               aria-haspopup="dialog"
-              className="ml-auto inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-white shadow-sm transition hover:opacity-90 sm:ml-0"
+              className="ml-auto inline-flex h-[30px] min-h-[30px] shrink-0 items-center gap-1.5 rounded-md bg-primary px-[9px] py-[5px] text-[11px] font-bold text-white shadow-sm transition hover:opacity-90 sm:ml-0"
             >
               <svg
                 viewBox="0 0 24 24"
-                width="18"
-                height="18"
+                width="13"
+                height="13"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
@@ -327,14 +331,14 @@ export default function ProjectsExplorer({
               </svg>
               Filters
               {activeCount > 0 ? (
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-accent px-1 text-[11px] font-extrabold text-[#12202e]">
+                <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-accent px-1 text-[10px] font-extrabold text-[#12202e]">
                   {activeCount}
                 </span>
               ) : null}
             </button>
           ) : null}
         </div>
-        <div className="-mx-1 mt-2.5 flex gap-2 overflow-x-auto px-1 pb-0.5">
+        <div className="-mx-1 mt-1.5 flex gap-[5px] overflow-x-auto px-1 pb-0.5">
           <Chip active={type === "all"} onClick={() => setType("all")}>
             All Types
           </Chip>
@@ -358,18 +362,18 @@ export default function ProjectsExplorer({
           </Chip>
         </div>
         {activePills.length > 0 ? (
-          <div className="-mx-1 mt-2 flex items-center gap-2 overflow-x-auto px-1 pb-0.5">
+          <div className="-mx-1 mt-1.5 flex items-center gap-[5px] overflow-x-auto px-1 pb-0.5">
             {activePills.map((pill) => (
               <span
                 key={pill.key}
-                className="inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-primary/10 pl-3 pr-1.5 text-[13px] font-semibold text-primary"
+                className="inline-flex h-[25px] min-h-[25px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-primary/10 pl-2 pr-1 text-[11px] font-semibold text-primary"
               >
                 {pill.label}
                 <button
                   type="button"
                   onClick={pill.clear}
                   aria-label={`Remove filter: ${pill.label}`}
-                  className="flex h-7 w-7 items-center justify-center rounded-full text-base leading-none transition hover:bg-primary/20"
+                  className="flex h-[18px] w-[18px] items-center justify-center rounded-full text-[12px] leading-none transition hover:bg-primary/20"
                 >
                   ×
                 </button>
@@ -378,7 +382,7 @@ export default function ProjectsExplorer({
             <button
               type="button"
               onClick={clearAll}
-              className="min-h-[36px] shrink-0 px-2 text-[13px] font-bold text-primary underline underline-offset-2"
+              className="min-h-[25px] shrink-0 px-1.5 text-[11px] font-bold text-primary underline underline-offset-2"
             >
               Clear all
             </button>
@@ -397,20 +401,20 @@ export default function ProjectsExplorer({
               role="dialog"
               aria-modal="true"
               aria-label="More filters"
-              className="fixed inset-x-0 bottom-0 z-[80] max-h-[86vh] overflow-y-auto rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-full sm:mt-2 sm:max-h-[80vh] sm:w-[430px] sm:rounded-3xl sm:border sm:border-line"
+              className="fixed inset-x-0 bottom-0 z-[80] max-h-[70vh] overflow-y-auto rounded-t-2xl bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2xl sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-full sm:mt-2 sm:max-h-[70vh] sm:w-[300px] sm:rounded-2xl sm:border sm:border-line"
             >
               <div className="flex items-center justify-between">
-                <p className="font-display text-lg font-semibold">Filters</p>
+                <p className="font-display text-[12px] font-semibold">Filters</p>
                 <button
                   type="button"
                   onClick={() => setPanelOpen(false)}
                   aria-label="Close filters"
-                  className="flex h-11 w-11 items-center justify-center rounded-full transition hover:bg-paper"
+                  className="flex h-[30px] w-[30px] items-center justify-center rounded-full transition hover:bg-paper"
                 >
                   <svg
                     viewBox="0 0 24 24"
-                    width="22"
-                    height="22"
+                    width="16"
+                    height="16"
                     fill="currentColor"
                     aria-hidden="true"
                   >
@@ -418,7 +422,7 @@ export default function ProjectsExplorer({
                   </svg>
                 </button>
               </div>
-              <div className="mt-4 flex flex-col gap-5">
+              <div className="mt-2.5 flex flex-col gap-3">
                 {areas.length > 1 ? (
                   <PanelSection title="Area">
                     <Chip active={area === "all"} onClick={() => setArea("all")}>
@@ -485,11 +489,11 @@ export default function ProjectsExplorer({
                 ) : null}
                 {sizeSteps.length > 1 ? (
                   <div>
-                    <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-muted">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-muted">
                       Size (sq ft)
                     </p>
-                    <div className="mt-2 flex gap-2">
-                      <label className="flex flex-1 flex-col gap-1 text-sm font-semibold">
+                    <div className="mt-1.5 flex gap-1.5">
+                      <label className="flex flex-1 flex-col gap-0.5 text-[11px] font-semibold">
                         Min size
                         <select
                           value={sizeMin}
@@ -498,7 +502,7 @@ export default function ProjectsExplorer({
                             setSizeMin(v);
                             if (sizeMax > 0 && v > sizeMax) setSizeMax(v);
                           }}
-                          className="min-h-[44px] rounded-lg border border-line bg-white px-3 py-2 font-normal"
+                          className="h-[32px] min-h-[32px] rounded-md border border-line bg-white px-2 py-1 text-[12px] font-normal"
                         >
                           <option value={0}>No min</option>
                           {sizeSteps.map((v) => (
@@ -508,7 +512,7 @@ export default function ProjectsExplorer({
                           ))}
                         </select>
                       </label>
-                      <label className="flex flex-1 flex-col gap-1 text-sm font-semibold">
+                      <label className="flex flex-1 flex-col gap-0.5 text-[11px] font-semibold">
                         Max size
                         <select
                           value={sizeMax}
@@ -517,7 +521,7 @@ export default function ProjectsExplorer({
                             setSizeMax(v);
                             if (v > 0 && sizeMin > v) setSizeMin(v);
                           }}
-                          className="min-h-[44px] rounded-lg border border-line bg-white px-3 py-2 font-normal"
+                          className="h-[32px] min-h-[32px] rounded-md border border-line bg-white px-2 py-1 text-[12px] font-normal"
                         >
                           <option value={0}>No max</option>
                           {sizeSteps.map((v) => (
@@ -547,19 +551,19 @@ export default function ProjectsExplorer({
                   </PanelSection>
                 ) : null}
               </div>
-              <div className="sticky bottom-0 -mx-5 mt-6 flex items-center gap-3 border-t border-line bg-white px-5 pt-3 sm:static sm:mx-0 sm:px-0">
+              <div className="sticky bottom-0 -mx-3 mt-3 flex items-center gap-2 border-t border-line bg-white px-3 pt-2 sm:static sm:mx-0 sm:px-0">
                 <button
                   type="button"
                   onClick={clearAll}
                   disabled={activeCount === 0}
-                  className="min-h-[44px] shrink-0 px-2 text-sm font-bold text-primary underline underline-offset-2 disabled:opacity-40"
+                  className="min-h-[30px] shrink-0 px-1.5 text-[11px] font-bold text-primary underline underline-offset-2 disabled:opacity-40"
                 >
                   Clear all
                 </button>
                 <button
                   type="button"
                   onClick={() => setPanelOpen(false)}
-                  className="min-h-[48px] flex-1 rounded-full bg-primary px-5 text-[15px] font-bold text-white shadow-sm transition hover:opacity-90"
+                  className="h-[32px] min-h-[32px] flex-1 rounded-md bg-primary px-3 text-[12px] font-bold text-white shadow-sm transition hover:opacity-90"
                 >
                   Show {filtered.length}{" "}
                   {filtered.length === 1 ? "property" : "properties"}
@@ -570,7 +574,7 @@ export default function ProjectsExplorer({
         ) : null}
       </div>
 
-      <p className="mt-4 text-sm text-muted" aria-live="polite">
+      <p className="mt-3 text-[11px] text-muted" aria-live="polite">
         Showing <span className="font-bold text-ink">{filtered.length}</span> of{" "}
         {listings.length} properties
         {activeCount > 0
@@ -593,7 +597,7 @@ export default function ProjectsExplorer({
           <button
             type="button"
             onClick={clearAll}
-            className="mt-4 min-h-[44px] rounded-full bg-primary px-5 text-sm font-bold text-white transition hover:opacity-90"
+            className="mt-3 h-[30px] min-h-[30px] rounded-md bg-primary px-[9px] py-[5px] text-[11px] font-bold text-white transition hover:opacity-90"
           >
             Clear all filters
           </button>
@@ -610,7 +614,7 @@ export default function ProjectsExplorer({
           <button
             type="button"
             onClick={clearAll}
-            className="mt-4 min-h-[44px] rounded-full bg-primary px-5 text-sm font-bold text-white transition hover:opacity-90"
+            className="mt-3 h-[30px] min-h-[30px] rounded-md bg-primary px-[9px] py-[5px] text-[11px] font-bold text-white transition hover:opacity-90"
           >
             Clear all filters
           </button>

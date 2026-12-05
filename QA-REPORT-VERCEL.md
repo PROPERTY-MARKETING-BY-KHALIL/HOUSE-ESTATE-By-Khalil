@@ -1,6 +1,6 @@
 # QA Report — Next.js / Vercel build (House & Estate)
 
-Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **80/80 PASS**
+Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **89/89 PASS**
 
 - [PASS] All required Next.js project files exist — 41 files
 - [PASS] package.json parses and pins next/react/react-dom — next=14.2.35, react=18.3.1
@@ -33,7 +33,7 @@ Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **80/80 PASS**
 - [PASS] Sticky mobile bottom action bar (Call / WhatsApp / Listings, mobile-only, safe-area)
 - [PASS] Header sticky on mobile only, non-sticky on desktop (design-brief conflict rule)
 - [PASS] Mobile hamburger drawer present in header
-- [PASS] Tap targets >= 44px in header + filters
+- [PASS] Tap targets: header >= 44px; filters use the compact 30px floor (chatbot size system)
 - [PASS] Reveal scroll-animation component (IntersectionObserver) present and used on home
 - [PASS] Areas marquee present with CSS animation
 - [PASS] Hero entrance animation + animated gradient in CSS
@@ -82,7 +82,16 @@ Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **80/80 PASS**
 - [PASS] WhatsApp float hides while chat is open (data-chat-open hook)
 - [PASS] Chat property card links to the listing detail page
 - [PASS] Privacy copy for the chat assistant is truthful when enabled (in-browser, rule-based)
+- [PASS] Compact filters: chips are 30px / 11px / 5px gap / 6px radius in ProjectsExplorer
+- [PASS] Compact filters: purpose segment + Filters button also at 30px (shared token)
+- [PASS] Compact filters: bar search input is 30px high with 12px text
+- [PASS] Compact filters: panel is a 300px popover / 70vh bottom sheet with 12px padding
+- [PASS] Compact filters: panel labels are 10px eyebrows; size selects 32px / 12px
+- [PASS] Compact filters: active pills 25px with small remove button + 11px Clear all
+- [PASS] Compact filters: live result count rendered in 11px
+- [PASS] Compact hero search: fields + submit are 32px / 12px with 10px labels
+- [PASS] No old large filter sizes remain (no 44/48px controls, 15px text, 430px/86vh panel)
 
 ## npm build
 
-`npm install && npm run build` — **PASS** (Next 14.2.35, compiled + type-checked, 28/28 pages: 16 listing detail pages SSG, /projects dynamic). Note: two earlier attempts failed inside the `next/font` Google-Fonts loader on a malformed font-file URL (transient egress-proxy response); the identical code passed cleanly on retry with no changes.
+**PASS** — `npm install` clean (104 packages), Next 14.2.35 compiled + type-checked, **28/28 pages** generated (16 listing detail pages SSG; /projects dynamic for search-param filters). Compact filter build verified 5 Dec 2026.

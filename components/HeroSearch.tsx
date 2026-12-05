@@ -18,14 +18,14 @@ export default function HeroSearch({ areas }: { areas: string[] }) {
   }
 
   const fieldCls =
-    "min-h-[48px] w-full rounded-lg border border-white/40 bg-white px-3 py-2.5 text-[15px] text-ink";
+    "h-[32px] min-h-[32px] w-full rounded-md border border-white/40 bg-white px-2 py-1 text-[12px] text-ink";
 
   return (
     <form
       onSubmit={onSubmit}
-      className="mt-8 flex max-w-2xl flex-col gap-2.5 rounded-2xl bg-white/10 p-3 backdrop-blur sm:flex-row sm:items-end"
+      className="mt-6 flex max-w-2xl flex-col gap-1.5 rounded-2xl bg-white/10 p-2 backdrop-blur sm:flex-row sm:items-end"
     >
-      <label className="flex flex-1 flex-col gap-1 text-left text-[13px] font-bold uppercase tracking-wide text-white/90">
+      <label className="flex flex-1 flex-col gap-0.5 text-left text-[10px] font-bold uppercase tracking-wide text-white/90">
         Area
         <select value={area} onChange={(e) => setArea(e.target.value)} className={fieldCls}>
           <option value="">All Areas</option>
@@ -34,7 +34,7 @@ export default function HeroSearch({ areas }: { areas: string[] }) {
           ))}
         </select>
       </label>
-      <label className="flex flex-1 flex-col gap-1 text-left text-[13px] font-bold uppercase tracking-wide text-white/90">
+      <label className="flex flex-1 flex-col gap-0.5 text-left text-[10px] font-bold uppercase tracking-wide text-white/90">
         Purpose
         <select value={purpose} onChange={(e) => setPurpose(e.target.value)} className={fieldCls}>
           <option value="">Buy or Rent</option>
@@ -44,7 +44,7 @@ export default function HeroSearch({ areas }: { areas: string[] }) {
       </label>
       <button
         type="submit"
-        className="min-h-[48px] rounded-lg bg-accent px-6 text-[15px] font-extrabold text-[#12202e] transition hover:opacity-90"
+        className="h-[32px] min-h-[32px] rounded-md bg-accent px-4 text-[12px] font-extrabold text-[#12202e] transition hover:opacity-90"
       >
         Search
       </button>

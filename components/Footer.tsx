@@ -8,7 +8,19 @@ export default function Footer() {
     <footer className="mt-16 bg-primary text-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 md:grid-cols-3">
         <div>
-          <p className="text-xl font-extrabold">{site.logoText}</p>
+          {site.branding.logoReversed ? (
+            // The reversed lockup (white mark + wordmark on deep blue) is
+            // made for this dark footer; it already contains the wordmark,
+            // so the text name is not repeated next to it.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={site.branding.logoReversed}
+              alt={site.name}
+              className="h-32 w-32 rounded-lg"
+            />
+          ) : (
+            <p className="text-xl font-extrabold">{site.logoText}</p>
+          )}
           {site.tagline ? <p className="mt-2 text-sm opacity-85">{site.tagline}</p> : null}
           {socials.length > 0 ? (
             <ul className="mt-4 space-y-1 text-sm">

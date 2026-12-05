@@ -1,6 +1,6 @@
 # QA Report — Next.js / Vercel build (House & Estate)
 
-Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **89/89 PASS**
+Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **98/98 PASS**
 
 - [PASS] All required Next.js project files exist — 41 files
 - [PASS] package.json parses and pins next/react/react-dom — next=14.2.35, react=18.3.1
@@ -91,7 +91,16 @@ Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **89/89 PASS**
 - [PASS] Compact filters: live result count rendered in 11px
 - [PASS] Compact hero search: fields + submit are 32px / 12px with 10px labels
 - [PASS] No old large filter sizes remain (no 44/48px controls, 15px text, 430px/86vh panel)
+- [PASS] Branding: every found logo file is copied into public/branding/ — 8 logo files
+- [PASS] Branding: copied logos are byte-identical to the approved source files — hashes match
+- [PASS] Branding: data/site.ts carries the copied logo paths
+- [PASS] Branding: favicon wired as app/icon.png AND public/favicon.png (byte-identical)
+- [PASS] Branding: social-dp wired as app/apple-icon.png (byte-identical)
+- [PASS] Branding: header renders the real horizontal logo when present, SVG + wordmark fallback kept
+- [PASS] Branding: footer uses the reversed logo on dark when present (text-name fallback kept)
+- [PASS] Branding: chat assistant avatars use the icon-only logo mark (AssistantAvatar)
+- [PASS] Branding: About page shows the website hero graphic banner (byte-identical copy)
 
 ## npm build
 
-**PASS** — `npm install` clean (104 packages), Next 14.2.35 compiled + type-checked, **28/28 pages** generated (16 listing detail pages SSG; /projects dynamic for search-param filters). Compact filter build verified 5 Dec 2026.
+**PASS** — `npm install` clean (104 packages), Next 14.2.35 compiled + type-checked, **28/28 routes** generated (16 listing detail pages SSG; /projects dynamic; /icon.png and /apple-icon.png served from the branding favicon/social-dp). Branding build: 9 branding files wired (8 logos + About hero graphic), public/branding/ populated, header/footer/chat/About all render the real logo material.

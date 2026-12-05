@@ -33,17 +33,31 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-primary text-white shadow-md md:static">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5 sm:px-5">
         <Link href="/" className="flex min-h-[44px] items-center gap-2.5 text-[20px] font-extrabold tracking-wide text-white sm:text-[22px]">
-          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="shrink-0 text-accent">
-            <path d="M3 11.5L12 4l9 7.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M6 10v9h12v-9" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M10 19v-5h4v5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <span className="flex flex-col justify-center">
-            {site.logoText}
-            {site.tagline ? (
-              <small className="block text-[11px] font-medium opacity-85">{site.tagline}</small>
-            ) : null}
-          </span>
+          {site.branding.logoHorizontal ? (
+            // The approved horizontal lockup ships on a near-white plate
+            // (its baked #F7F9FC background), which reads as a clean logo
+            // plate on the dark bar; rounded corners soften the plate.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={site.branding.logoHorizontal}
+              alt={site.name}
+              className="h-[38px] w-auto rounded-md"
+            />
+          ) : (
+            <>
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="shrink-0 text-accent">
+                <path d="M3 11.5L12 4l9 7.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M6 10v9h12v-9" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M10 19v-5h4v5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span className="flex flex-col justify-center">
+                {site.logoText}
+                {site.tagline ? (
+                  <small className="block text-[11px] font-medium opacity-85">{site.tagline}</small>
+                ) : null}
+              </span>
+            </>
+          )}
         </Link>
         <nav className="ml-auto hidden items-center gap-4 md:flex">
           {NAV.map((item) => (
@@ -102,7 +116,13 @@ export default function Header() {
         aria-hidden={!open}
       >
         <div className="flex items-center justify-between px-5 py-4">
-          <span className="text-lg font-extrabold">{site.logoText}</span>
+          <span className="flex items-center gap-2 text-lg font-extrabold">
+            {site.branding.logoIcon ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={site.branding.logoIcon} alt="" aria-hidden="true" className="h-9 w-9 rounded-full object-cover" />
+            ) : null}
+            {site.logoText}
+          </span>
           <button
             type="button"
             onClick={() => setOpen(false)}

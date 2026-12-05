@@ -134,6 +134,32 @@ function Icon({ d, size = 22 }: { d: string; size?: number }) {
   );
 }
 
+// Assistant avatar: the agency's real icon-only logo when branding assets
+// were supplied in the intake, otherwise the generated house mark in a
+// white circle (the pre-branding fallback).
+function AssistantAvatar({ px, iconSize, extra = "" }: { px: number; iconSize: number; extra?: string }) {
+  if (site.branding.logoIcon) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={site.branding.logoIcon}
+        alt=""
+        aria-hidden="true"
+        style={{ width: px, height: px }}
+        className={`shrink-0 rounded-full object-cover ring-1 ring-line ${extra}`}
+      />
+    );
+  }
+  return (
+    <span
+      style={{ width: px, height: px }}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-white text-primary ring-1 ring-line ${extra}`}
+    >
+      <Icon d={PATHS.house} size={iconSize} />
+    </span>
+  );
+}
+
 const PATHS = {
   house: "M3 11.5L12 4l9 7.5 M6 10v9h12v-9 M10 19v-5h4v5",
   building: "M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16 M15 9h4a1 1 0 0 1 1 1v11 M3 21h18 M8 7h2 M8 11h2 M8 15h2",
@@ -724,9 +750,7 @@ export default function ChatAssistant() {
         >
           {/* Header */}
           <div className="flex items-center gap-2 bg-primary px-3 py-2.5 text-white">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-primary">
-              <Icon d={PATHS.house} size={18} />
-            </span>
+            <AssistantAvatar px={32} iconSize={18} />
             <div className="min-w-0 flex-1">
               <p className="flex items-center gap-1.5 font-display text-sm font-semibold leading-tight">
                 <span className="truncate">{site.chatAssistant.name}</span>
@@ -829,9 +853,7 @@ export default function ChatAssistant() {
                 {view === "welcome" ? (
                   <div>
                     <div className="flex flex-col items-center pt-1 text-center">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary shadow-sm ring-1 ring-line">
-                        <Icon d={PATHS.house} size={24} />
-                      </span>
+                      <AssistantAvatar px={44} iconSize={24} extra="shadow-sm" />
                       <h3 className="mt-2 font-display text-sm font-semibold leading-snug text-ink">
                         How can I help you today?
                       </h3>
@@ -840,9 +862,7 @@ export default function ChatAssistant() {
                       </p>
                     </div>
                     <div className="mt-3 flex gap-1.5">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-primary ring-1 ring-line">
-                        <Icon d={PATHS.house} size={13} />
-                      </span>
+                      <AssistantAvatar px={24} iconSize={13} />
                       <div className="max-w-[85%] rounded-2xl rounded-tl-md bg-white px-[10px] py-[7px] text-xs leading-relaxed text-ink shadow-sm ring-1 ring-line">
                         Assalam-o-Alaikum! Welcome to {site.name}. I can help you explore our
                         projects, check prices and locations, or connect you with our sales
@@ -877,9 +897,7 @@ export default function ChatAssistant() {
                         </div>
                       ) : (
                         <div key={msg.id} className="flex gap-1.5">
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-primary ring-1 ring-line">
-                            <Icon d={PATHS.house} size={13} />
-                          </span>
+                          <AssistantAvatar px={24} iconSize={13} />
                           <div className="min-w-0 max-w-[85%]">
                             <div className="whitespace-pre-line rounded-2xl rounded-tl-md bg-white px-[10px] py-[7px] text-xs leading-relaxed text-ink shadow-sm ring-1 ring-line">
                               {msg.text}
@@ -895,9 +913,7 @@ export default function ChatAssistant() {
                     )}
                     {typing ? (
                       <div className="flex gap-1.5">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-primary ring-1 ring-line">
-                          <Icon d={PATHS.house} size={13} />
-                        </span>
+                        <AssistantAvatar px={24} iconSize={13} />
                         <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-md bg-white px-3 py-2.5 shadow-sm ring-1 ring-line" aria-label="Assistant is typing">
                           <span className="typing-dot h-1.5 w-1.5 rounded-full bg-primary/60" />
                           <span className="typing-dot h-1.5 w-1.5 rounded-full bg-primary/60" style={{ animationDelay: "0.15s" }} />

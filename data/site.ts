@@ -89,6 +89,17 @@ export const site = {
   "chatAssistant": {
     "enabled": true,
     "name": "House & Estate Assistant"
+  },
+  "branding": {
+    "logoPrimary": "/branding/logo-primary.png",
+    "logoHorizontal": "/branding/logo-horizontal.png",
+    "logoIcon": "/branding/logo-icon.png",
+    "logoWordmark": "/branding/logo-wordmark.png",
+    "logoReversed": "/branding/logo-reversed.png",
+    "logoMonoBlue": "/branding/logo-mono-blue.png",
+    "logoGold": "/branding/logo-gold.png",
+    "logoSocialDp": "/branding/logo-social-dp.png",
+    "heroGraphic": "/branding/website-hero-graphic.png"
   }
 } as const;
 

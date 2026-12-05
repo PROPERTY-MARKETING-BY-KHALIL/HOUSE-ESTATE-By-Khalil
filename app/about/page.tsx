@@ -8,6 +8,15 @@ export default function AboutPage() {
     <section className="mx-auto max-w-6xl px-5 py-12">
       <p className="font-bold uppercase tracking-wide text-primary">About Us</p>
       <h1 className="mt-1 text-3xl font-extrabold">About {site.name}</h1>
+      {site.branding.heroGraphic ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={site.branding.heroGraphic}
+          alt={`About ${site.name}`}
+          className="mt-6 w-full rounded-2xl object-cover shadow-sm ring-1 ring-line"
+          loading="lazy"
+        />
+      ) : null}
       {site.aboutText ? (
         <p className="mt-4 max-w-3xl text-lg text-muted">{site.aboutText}</p>
       ) : null}

@@ -1,6 +1,6 @@
 # QA Report — Next.js / Vercel build (House & Estate)
 
-Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **112/112 PASS**
+Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **116/116 PASS**
 
 - [PASS] All required Next.js project files exist — 43 files
 - [PASS] package.json parses and pins next/react/react-dom — next=14.2.35, react=18.3.1
@@ -114,7 +114,11 @@ Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **112/112 PASS**
 - [PASS] Chat polish: header title stacked, full name at 13px (no truncation) + 'Assistant · Online' line
 - [PASS] Chat polish: footer stacked — 'Talk to our team' row above the 10px disclaimer row
 - [PASS] Hero: entrance animation ENDS at full opacity (forwards fill, keyframe to opacity 1)
+- [PASS] Icon routes: favicon.ico + apple-touch-icon.png route handlers emitted when branding present
+- [PASS] Icon routes: favicon route decodes the embedded base64 and serves image/png with a long cache
+- [PASS] Icon routes: apple-touch route decodes the embedded base64 and serves image/png with a long cache
+- [PASS] Icon routes: data/branding.ts exports the raw base64 constants the routes import (non-empty)
 
 ## npm build
 
-**PASS** — `npm install` (104 packages) + `npm run build` (Next.js 14.2.35): compiled successfully, type-check clean, 30/30 pages generated (16 listing detail pages SSG + /icon.png + /apple-icon.png routes). Verified in the built HTML/JS: header + footer logos render from data URIs (8 data:image/png payloads on the home page), favicon served as a data URI, both local-photo listing pages embed their data:image/jpeg photo, footer renders "© 2026 House & Estate", FAQ renders "message us on …" (no "uson"), chat chunk carries the stacked "Assistant · Online" header. Demo regression (no branding assets): QA 109/109 PASS.
+PASS — `npm install` clean (104 packages), Next 14.2.35 compile + type-check clean, 32/32 static pages. Route list includes `/apple-touch-icon.png` (new route handler, static) alongside the `/icon.png` + `/apple-icon.png` file conventions. `/favicon.ico` is not printed in the route table but was verified live against the production server (`npm run start`): HTTP 200, Content-Type image/png, 13,592 bytes (128x128 logo), Cache-Control `public, max-age=31536000, immutable` — same for `/apple-touch-icon.png`.

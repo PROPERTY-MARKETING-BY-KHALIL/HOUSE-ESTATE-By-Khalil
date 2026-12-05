@@ -1,6 +1,6 @@
 # QA Report — Next.js / Vercel build (House & Estate)
 
-Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **74/74 PASS**
+Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **80/80 PASS**
 
 - [PASS] All required Next.js project files exist — 41 files
 - [PASS] package.json parses and pins next/react/react-dom — next=14.2.35, react=18.3.1
@@ -72,11 +72,17 @@ Generator: `build_vercel.py` · Date: 2026-12-05 · Result: **74/74 PASS**
 - [PASS] Chat availability honesty: unavailable caveat + on-request card badge wired
 - [PASS] Chat uses no external AI API (no provider URLs, no fetch calls)
 - [PASS] Chat typing indicator present (3 dots, 600ms delay)
-- [PASS] Chat panel is a full-screen sheet on mobile, 380px panel on desktop
+- [PASS] Chat panel uses the dedicated .chat-panel CSS class (component + globals)
+- [PASS] Chat panel desktop size: 320px x 450px card, 12px radius, 15px bottom
+- [PASS] Chat panel mobile (<=480px): 85vw x 60vh centred card, NOT full-screen
+- [PASS] Chat panel tablet breakpoint (481px-1024px): 340px / min(520px, 65vh)
+- [PASS] Chat panel is never a full-screen sheet (no inset-0 / 100dvh / old 380px panel)
+- [PASS] Chat chips compact spec: min-height 30px, 11px font, 5px gap
+- [PASS] Chat typography compact: messages/input 12px (text-xs), no old 15px text
 - [PASS] WhatsApp float hides while chat is open (data-chat-open hook)
 - [PASS] Chat property card links to the listing detail page
 - [PASS] Privacy copy for the chat assistant is truthful when enabled (in-browser, rule-based)
 
 ## npm build
 
-**PASS** — `npm install` (104 packages) + `npm run build` (Next.js 14.2.35): compiled successfully, type-check valid, **28/28 static pages generated** (16 listing detail pages SSG; /projects dynamic). ChatAssistant ships in the shared layout chunk and mounts only because `chat_assistant.enabled` is true. Final regeneration after the build was byte-identical for the component.
+`npm install && npm run build` — **PASS** (Next 14.2.35, compiled + type-checked, 28/28 pages: 16 listing detail pages SSG, /projects dynamic). Note: two earlier attempts failed inside the `next/font` Google-Fonts loader on a malformed font-file URL (transient egress-proxy response); the identical code passed cleanly on retry with no changes.

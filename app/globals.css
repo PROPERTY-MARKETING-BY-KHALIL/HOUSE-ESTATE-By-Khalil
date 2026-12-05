@@ -96,6 +96,41 @@ body[data-chat-open="true"] .whatsapp-float {
   animation: typing-dot 1.2s ease-in-out infinite;
 }
 
+/* ---- Chat panel sizing (owner compact spec — do not enlarge) ----
+   Desktop 320x450 card; tablet (481-1024px) 340px / min(520px, 65vh);
+   mobile (<=480px) 85vw x 60vh centred — NEVER a full-screen sheet.
+   The panel is a floating card on every screen; height is always
+   guarded so it can never exceed the viewport minus margins. */
+.chat-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 15px;
+  width: 320px;
+  height: min(450px, calc(100dvh - 100px));
+  max-width: 85vw;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -12px rgba(10, 30, 50, 0.35);
+}
+@media (min-width: 481px) and (max-width: 1024px) {
+  .chat-panel {
+    width: 340px;
+    height: min(520px, 65vh);
+    max-height: 65vh;
+    right: 16px;
+    bottom: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .chat-panel {
+    width: 85vw;
+    height: 60vh;
+    max-height: 60vh;
+    right: 7.5vw;
+    bottom: 8px;
+  }
+}
+
 /* ---- Respect reduced-motion preferences ---- */
 @media (prefers-reduced-motion: reduce) {
   html {

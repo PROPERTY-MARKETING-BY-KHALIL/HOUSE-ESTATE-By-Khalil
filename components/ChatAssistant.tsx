@@ -612,7 +612,7 @@ export default function ChatAssistant() {
 
   function renderChips(chips: Chip[]) {
     return (
-      <div className="mt-2 flex flex-wrap gap-2">
+      <div className="mt-2 flex flex-wrap gap-[5px]">
         {chips.map((chip, i) =>
           chip.href ? (
             chip.href.startsWith("http") ? (
@@ -635,60 +635,60 @@ export default function ChatAssistant() {
   }
 
   const chipCls =
-    "flex min-h-[40px] items-center rounded-full border border-primary/30 bg-white px-3.5 py-2 text-sm font-semibold text-primary transition hover:bg-primary hover:text-white";
+    "flex min-h-[30px] items-center rounded-md border border-primary/30 bg-white px-[9px] py-[5px] text-[11px] font-semibold text-primary transition hover:bg-primary hover:text-white";
 
   function PropertyCard({ l }: { l: Listing }) {
     const unavail = isUnavailable(l);
     return (
-      <div className="mt-2 w-full max-w-[320px] overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-line">
-        <div className="relative aspect-[4/3] bg-primary/10">
+      <div className="mt-2 w-full overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-line">
+        <div className="relative h-[110px] bg-primary/10">
           {l.imageSrc ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={l.imageSrc} alt={l.title} loading="lazy" className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-primary/40">
-              <Icon d={PATHS.house} size={44} />
+              <Icon d={PATHS.house} size={30} />
             </div>
           )}
           {unavail ? (
-            <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-primary shadow">
+            <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-primary shadow">
               Availability on request
             </span>
           ) : null}
         </div>
-        <div className="p-3.5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-primary">
+        <div className="p-2.5">
+          <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-primary">
             {l.type} · {l.purpose}
           </p>
-          <p className="mt-0.5 font-display text-[17px] font-semibold leading-snug text-ink">{l.title}</p>
-          <p className="mt-0.5 flex items-center gap-1 text-sm text-muted">
-            <Icon d={PATHS.pin} size={14} /> {l.area}, {l.city}
+          <p className="mt-0.5 font-display text-[13px] font-semibold leading-snug text-ink">{l.title}</p>
+          <p className="mt-0.5 flex items-center gap-1 text-[11px] text-muted">
+            <Icon d={PATHS.pin} size={12} /> {l.area}, {l.city}
           </p>
-          <p className="mt-1 text-[17px] font-extrabold text-primary">{l.priceLabel}</p>
+          <p className="mt-1 text-sm font-extrabold text-primary">{l.priceLabel}</p>
           {l.bedrooms !== "" && l.bedrooms !== 0 || l.size ? (
             <div className="mt-2 flex flex-wrap gap-1.5">
               {l.bedrooms !== "" && l.bedrooms !== 0 ? (
-                <span className="rounded-md bg-paper px-2 py-1 text-xs font-semibold text-ink">{l.bedrooms} Bed</span>
+                <span className="rounded-md bg-paper px-1.5 py-0.5 text-[10px] font-semibold text-ink">{l.bedrooms} Bed</span>
               ) : null}
               {l.size ? (
-                <span className="rounded-md bg-paper px-2 py-1 text-xs font-semibold text-ink">{l.size}</span>
+                <span className="rounded-md bg-paper px-1.5 py-0.5 text-[10px] font-semibold text-ink">{l.size}</span>
               ) : null}
             </div>
           ) : null}
           {l.imageNote === "representative" ? (
-            <p className="mt-2 text-[11px] leading-snug text-muted">{REPRESENTATIVE_LABEL}</p>
+            <p className="mt-2 text-[10px] leading-snug text-muted">{REPRESENTATIVE_LABEL}</p>
           ) : null}
-          <div className="mt-3 flex gap-2">
+          <div className="mt-2 flex gap-1.5">
             <Link
               href={`/projects/${l.citySlug}/${l.slug}`}
-              className="flex min-h-[40px] flex-1 items-center justify-center rounded-lg bg-primary px-3 text-sm font-bold text-white transition hover:opacity-90"
+              className="flex min-h-[32px] flex-1 items-center justify-center rounded-md bg-primary px-2 text-[11px] font-bold text-white transition hover:opacity-90"
             >
               View details ↗
             </Link>
             <button
               type="button"
               onClick={() => handleChip({ label: "Ask about this", act: "ask" })}
-              className="flex min-h-[40px] flex-1 items-center justify-center rounded-lg border border-primary/40 px-3 text-sm font-bold text-primary transition hover:bg-primary hover:text-white"
+              className="flex min-h-[32px] flex-1 items-center justify-center rounded-md border border-primary/40 px-2 text-[11px] font-bold text-primary transition hover:bg-primary hover:text-white"
             >
               Ask about this
             </button>
@@ -699,8 +699,8 @@ export default function ChatAssistant() {
   }
 
   const inputCls =
-    "w-full rounded-lg border border-line bg-white px-3 py-2.5 text-[15px] text-ink outline-none focus:border-primary";
-  const labelCls = "mt-4 block text-sm font-semibold text-ink";
+    "w-full rounded-md border border-line bg-white px-2.5 py-2 text-xs text-ink outline-none focus:border-primary";
+  const labelCls = "mt-3 block text-xs font-semibold text-ink";
 
   return (
     <>
@@ -720,64 +720,64 @@ export default function ChatAssistant() {
         <div
           role="dialog"
           aria-label={site.chatAssistant.name}
-          className="fixed inset-0 z-[70] flex flex-col overflow-hidden bg-paper sm:inset-auto sm:bottom-[160px] sm:right-5 sm:h-[min(620px,calc(100dvh-180px))] sm:w-[380px] sm:rounded-3xl sm:shadow-2xl sm:ring-1 sm:ring-line"
+          className="chat-panel z-[70] flex flex-col bg-paper ring-1 ring-line"
         >
           {/* Header */}
-          <div className="flex items-center gap-2.5 bg-primary px-4 py-3 text-white">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-primary">
-              <Icon d={PATHS.house} size={22} />
+          <div className="flex items-center gap-2 bg-primary px-3 py-2.5 text-white">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-primary">
+              <Icon d={PATHS.house} size={18} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="flex items-center gap-1.5 font-display text-[16px] font-semibold leading-tight">
+              <p className="flex items-center gap-1.5 font-display text-sm font-semibold leading-tight">
                 <span className="truncate">{site.chatAssistant.name}</span>
                 <span className="shrink-0 rounded bg-accent px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-[#12202e]">
                   AI
                 </span>
               </p>
-              <p className="flex items-center gap-1.5 text-xs opacity-90">
-                <span className="h-2 w-2 rounded-full bg-green-400" aria-hidden="true" /> Online
+              <p className="flex items-center gap-1.5 text-[10px] opacity-90">
+                <span className="h-1.5 w-1.5 rounded-full bg-green-400" aria-hidden="true" /> Online
               </p>
             </div>
             <button
               type="button"
               onClick={() => resetAll()}
               aria-label="Restart conversation"
-              className="flex h-10 w-10 items-center justify-center rounded-full transition hover:bg-white/10"
+              className="flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-white/10"
             >
-              <Icon d={PATHS.reset} size={20} />
+              <Icon d={PATHS.reset} size={17} />
             </button>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close chat"
-              className="flex h-10 w-10 items-center justify-center rounded-full transition hover:bg-white/10"
+              className="flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-white/10"
             >
-              <Icon d={PATHS.chevron} size={20} />
+              <Icon d={PATHS.chevron} size={17} />
             </button>
           </div>
 
           {view === "lead" ? (
-            <div className="flex-1 overflow-y-auto p-4">
+            <div className="flex-1 overflow-y-auto p-3">
               <button
                 type="button"
                 onClick={() => setView(messages.length ? "chat" : "welcome")}
-                className="text-sm font-bold text-primary"
+                className="text-xs font-bold text-primary"
               >
                 ← Back to chat
               </button>
-              <h3 className="mt-3 font-display text-[22px] font-semibold leading-snug text-ink">
+              <h3 className="mt-2 font-display text-sm font-semibold leading-snug text-ink">
                 Talk to our team
               </h3>
-              <p className="mt-1 text-sm leading-relaxed text-muted">
+              <p className="mt-1 text-xs leading-relaxed text-muted">
                 Leave your details and a representative will contact you. Your information is
                 only used to follow up on your enquiry.
               </p>
               {site.phone ? (
                 <a
                   href={telHref}
-                  className="mt-3 flex min-h-[44px] items-center gap-2 rounded-lg bg-primary/10 px-3 text-sm font-bold text-primary"
+                  className="mt-2 flex min-h-[36px] items-center gap-2 rounded-md bg-primary/10 px-2.5 text-xs font-bold text-primary"
                 >
-                  <Icon d={PATHS.phone} size={16} /> Or call us: {site.phone}
+                  <Icon d={PATHS.phone} size={14} /> Or call us: {site.phone}
                 </a>
               ) : null}
               <form onSubmit={submitLead}>
@@ -817,48 +817,48 @@ export default function ChatAssistant() {
                 />
                 <button
                   type="submit"
-                  className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-[15px] font-bold text-white transition hover:opacity-90"
+                  className="mt-4 flex min-h-[36px] w-full items-center justify-center gap-2 rounded-md bg-primary px-4 text-xs font-bold text-white transition hover:opacity-90"
                 >
-                  <Icon d={PATHS.headset} size={18} /> Request a call back
+                  <Icon d={PATHS.headset} size={15} /> Request a call back
                 </button>
               </form>
             </div>
           ) : (
             <>
-              <div ref={scrollRef} className="pattern-dots-dark flex-1 overflow-y-auto p-4">
+              <div ref={scrollRef} className="pattern-dots-dark flex-1 overflow-y-auto p-3">
                 {view === "welcome" ? (
                   <div>
-                    <div className="flex flex-col items-center pt-2 text-center">
-                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-primary shadow-sm ring-1 ring-line">
-                        <Icon d={PATHS.house} size={34} />
+                    <div className="flex flex-col items-center pt-1 text-center">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary shadow-sm ring-1 ring-line">
+                        <Icon d={PATHS.house} size={24} />
                       </span>
-                      <h3 className="mt-3 font-display text-[22px] font-semibold leading-snug text-ink">
+                      <h3 className="mt-2 font-display text-sm font-semibold leading-snug text-ink">
                         How can I help you today?
                       </h3>
-                      <p className="mt-0.5 text-sm text-muted">
+                      <p className="mt-0.5 text-[10px] text-muted">
                         Ask about our projects, prices and locations.
                       </p>
                     </div>
-                    <div className="mt-4 flex gap-2">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-primary ring-1 ring-line">
-                        <Icon d={PATHS.house} size={16} />
+                    <div className="mt-3 flex gap-1.5">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-primary ring-1 ring-line">
+                        <Icon d={PATHS.house} size={13} />
                       </span>
-                      <div className="max-w-[85%] rounded-2xl rounded-tl-md bg-white p-3 text-[15px] leading-relaxed text-ink shadow-sm ring-1 ring-line">
+                      <div className="max-w-[85%] rounded-2xl rounded-tl-md bg-white px-[10px] py-[7px] text-xs leading-relaxed text-ink shadow-sm ring-1 ring-line">
                         Assalam-o-Alaikum! Welcome to {site.name}. I can help you explore our
                         projects, check prices and locations, or connect you with our sales
                         team. How may I help you today?
                       </div>
                     </div>
-                    <div className="mt-4 grid grid-cols-2 gap-2.5">
+                    <div className="mt-3 grid grid-cols-2 gap-[5px]">
                       {quickActions.map((qa) => (
                         <button
                           key={qa.act}
                           type="button"
                           onClick={() => handleChip({ label: qa.label, act: qa.act })}
-                          className="flex min-h-[56px] items-center gap-2.5 rounded-xl bg-white px-3 text-left text-sm font-semibold text-ink shadow-sm ring-1 ring-line transition hover:ring-primary/50"
+                          className="flex min-h-[30px] items-center gap-1.5 rounded-md bg-white px-[9px] py-[5px] text-left text-[11px] font-semibold text-ink shadow-sm ring-1 ring-line transition hover:ring-primary/50"
                         >
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                            <Icon d={qa.icon} size={19} />
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                            <Icon d={qa.icon} size={14} />
                           </span>
                           {qa.label}
                         </button>
@@ -866,22 +866,22 @@ export default function ChatAssistant() {
                     </div>
                   </div>
                 ) : (
-                  <div className="flex flex-col gap-3">
+                  <div className="flex flex-col gap-2">
                     {messages.map((msg, idx) =>
                       msg.from === "user" ? (
                         <div key={msg.id} className="flex flex-col items-end">
-                          <div className="max-w-[85%] rounded-2xl rounded-br-md bg-primary p-3 text-[15px] leading-relaxed text-white shadow-sm">
+                          <div className="max-w-[85%] rounded-2xl rounded-br-md bg-primary px-[10px] py-[7px] text-xs leading-relaxed text-white shadow-sm">
                             {msg.text}
                           </div>
                           <span className="mt-0.5 pr-1 text-[10px] text-muted">{msg.time}</span>
                         </div>
                       ) : (
-                        <div key={msg.id} className="flex gap-2">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-primary ring-1 ring-line">
-                            <Icon d={PATHS.house} size={16} />
+                        <div key={msg.id} className="flex gap-1.5">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-primary ring-1 ring-line">
+                            <Icon d={PATHS.house} size={13} />
                           </span>
                           <div className="min-w-0 max-w-[85%]">
-                            <div className="whitespace-pre-line rounded-2xl rounded-tl-md bg-white p-3 text-[15px] leading-relaxed text-ink shadow-sm ring-1 ring-line">
+                            <div className="whitespace-pre-line rounded-2xl rounded-tl-md bg-white px-[10px] py-[7px] text-xs leading-relaxed text-ink shadow-sm ring-1 ring-line">
                               {msg.text}
                             </div>
                             <span className="mt-0.5 block pl-1 text-[10px] text-muted">{msg.time}</span>
@@ -894,14 +894,14 @@ export default function ChatAssistant() {
                       )
                     )}
                     {typing ? (
-                      <div className="flex gap-2">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-primary ring-1 ring-line">
-                          <Icon d={PATHS.house} size={16} />
+                      <div className="flex gap-1.5">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-primary ring-1 ring-line">
+                          <Icon d={PATHS.house} size={13} />
                         </span>
-                        <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-md bg-white px-3.5 py-3 shadow-sm ring-1 ring-line" aria-label="Assistant is typing">
-                          <span className="typing-dot h-2 w-2 rounded-full bg-primary/60" />
-                          <span className="typing-dot h-2 w-2 rounded-full bg-primary/60" style={{ animationDelay: "0.15s" }} />
-                          <span className="typing-dot h-2 w-2 rounded-full bg-primary/60" style={{ animationDelay: "0.3s" }} />
+                        <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-md bg-white px-3 py-2.5 shadow-sm ring-1 ring-line" aria-label="Assistant is typing">
+                          <span className="typing-dot h-1.5 w-1.5 rounded-full bg-primary/60" />
+                          <span className="typing-dot h-1.5 w-1.5 rounded-full bg-primary/60" style={{ animationDelay: "0.15s" }} />
+                          <span className="typing-dot h-1.5 w-1.5 rounded-full bg-primary/60" style={{ animationDelay: "0.3s" }} />
                         </div>
                       </div>
                     ) : null}
@@ -910,7 +910,7 @@ export default function ChatAssistant() {
               </div>
 
               {/* Input + footer */}
-              <div className="border-t border-line bg-white px-3 pb-2 pt-2.5">
+              <div className="border-t border-line bg-white px-2.5 pb-1.5 pt-2">
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
@@ -923,20 +923,20 @@ export default function ChatAssistant() {
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Ask about a property..."
                     aria-label="Ask about a property"
-                    className="min-h-[46px] flex-1 rounded-full border border-line bg-paper px-4 text-[15px] text-ink outline-none focus:border-primary"
+                    className="min-h-[36px] flex-1 rounded-full border border-line bg-paper px-3 text-xs text-ink outline-none focus:border-primary"
                   />
                   <button
                     type="submit"
                     aria-label="Send message"
                     disabled={!input.trim()}
-                    className={`flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full text-white transition ${
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white transition ${
                       input.trim() ? "bg-primary hover:opacity-90" : "bg-primary/30"
                     }`}
                   >
-                    <Icon d={PATHS.send} size={20} />
+                    <Icon d={PATHS.send} size={16} />
                   </button>
                 </form>
-                <div className="mt-1.5 flex items-center justify-between gap-2 px-1 text-[11px] text-muted">
+                <div className="mt-1 flex items-center justify-between gap-2 px-1 text-[10px] text-muted">
                   <button
                     type="button"
                     onClick={() => openLead(currentRef.current)}
